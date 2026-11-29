@@ -13,3 +13,5 @@
 *.db-wal
 *.log
 **/.pytest_cache/
+esp-csi/
+
