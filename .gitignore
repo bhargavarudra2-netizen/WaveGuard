@@ -7,3 +7,9 @@
 **/.env
 **/.env.*
 !.env.example
+
+*.db
+*.db-shm
+*.db-wal
+*.log
+**/.pytest_cache/
