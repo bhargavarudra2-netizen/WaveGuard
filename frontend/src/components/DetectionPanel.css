@@ -1,0 +1,177 @@
+/* DetectionPanel.css */
+
+.detection-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.det-mode-badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #ffbe32;
+  letter-spacing: 0.08em;
+  border: 1px solid rgba(255,190,50,0.3);
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(255,190,50,0.06);
+}
+
+/* 2×2 metric grid */
+.detection-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.det-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 14px 10px;
+  border-radius: 6px;
+  border: 1px solid;
+  text-align: center;
+  transition: border-color 0.3s;
+}
+
+/* Per-state colours */
+.det-metric--yes {
+  border-color: rgba(0, 212, 255, 0.3);
+  background: rgba(0, 212, 255, 0.05);
+  color: #00d4ff;
+}
+.det-metric--no {
+  border-color: rgba(90, 127, 154, 0.3);
+  background: rgba(90, 127, 154, 0.05);
+  color: #5a7f9a;
+}
+.det-metric--movement {
+  border-color: rgba(255, 190, 50, 0.3);
+  background: rgba(255, 190, 50, 0.05);
+  color: #ffbe32;
+}
+.det-metric--still {
+  border-color: rgba(90, 127, 154, 0.3);
+  background: rgba(90, 127, 154, 0.05);
+  color: #5a7f9a;
+}
+.det-metric--confidence {
+  border-color: rgba(0, 212, 100, 0.3);
+  background: rgba(0, 212, 100, 0.05);
+  color: #00d464;
+}
+.det-metric--signal {
+  border-color: rgba(160, 100, 255, 0.3);
+  background: rgba(160, 100, 255, 0.05);
+  color: #a064ff;
+}
+
+.det-metric-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.det-metric-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #4a6a80;
+}
+.det-metric-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-family: 'Courier New', monospace;
+}
+.det-confidence-value { color: #00d464; }
+
+/* Confidence bar */
+.det-confidence-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.det-confidence-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: #5a7f9a;
+}
+.det-confidence-pct {
+  color: #c8e6f5;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+}
+.det-confidence-track {
+  height: 5px;
+  background: #0d2d44;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.det-confidence-fill {
+  height: 100%;
+  background: var(--conf-color, #00d4ff);
+  border-radius: 3px;
+  transition: width 0.6s ease, background 0.4s ease;
+}
+
+/* Status line */
+.det-status-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.det-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.det-status--active {
+  background: rgba(255, 190, 50, 0.08);
+  border: 1px solid rgba(255, 190, 50, 0.2);
+  color: #ffbe32;
+}
+.det-status--active .det-status-dot {
+  background: #ffbe32;
+  animation: pulse-yellow 1.5s infinite;
+}
+
+.det-status--static {
+  background: rgba(0, 212, 255, 0.07);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  color: #00d4ff;
+}
+.det-status--static .det-status-dot {
+  background: #00d4ff;
+}
+
+.det-status--clear {
+  background: rgba(0, 212, 100, 0.07);
+  border: 1px solid rgba(0, 212, 100, 0.2);
+  color: #00d464;
+}
+.det-status--clear .det-status-dot {
+  background: #00d464;
+}
+
+@keyframes pulse-yellow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.det-disclaimer {
+  font-size: 0.63rem;
+  color: #3a5a70;
+  line-height: 1.4;
+  margin: 0;
+  border-top: 1px solid #0d2d44;
+  padding-top: 10px;
+}

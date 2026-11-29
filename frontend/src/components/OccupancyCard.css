@@ -1,0 +1,149 @@
+/* OccupancyCard.css */
+
+.occupancy-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Colored accent based on status */
+.status--occupied { --status-color: #00d4ff; }
+.status--empty    { --status-color: #00d464; }
+.status--uncertain{ --status-color: #ffbe32; }
+
+/* Top of the status card glows with status color */
+.occupancy-card .card-header .card-label {
+  color: var(--status-color);
+}
+
+/* Main icon + text */
+.occupancy-main {
+  text-align: center;
+  padding: 16px 0 8px;
+}
+.occupancy-icon {
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 10px;
+  color: var(--status-color);
+  font-style: normal;
+}
+.occupancy-status-text {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--status-color);
+  font-family: 'Courier New', monospace;
+  margin-bottom: 6px;
+}
+.occupancy-desc {
+  font-size: 0.75rem;
+  color: #5a7f9a;
+  letter-spacing: 0.03em;
+}
+
+/* Confidence bar */
+.confidence-section {
+  padding: 0 2px;
+}
+.confidence-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+}
+.confidence-label {
+  font-size: 0.72rem;
+  color: #5a7f9a;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.confidence-pct {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--status-color);
+  font-family: 'Courier New', monospace;
+}
+.confidence-bar-track {
+  height: 6px;
+  background: #0d2d44;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.confidence-bar-fill {
+  height: 100%;
+  background: var(--status-color);
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+/* Meta info row */
+.occupancy-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.72rem;
+  border-top: 1px solid #0d2d44;
+  padding-top: 10px;
+}
+.meta-label { color: #4a6a80; }
+.meta-value { color: #8aabb8; font-family: 'Courier New', monospace; }
+
+/* Manual override controls */
+.manual-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid #0d2d44;
+  padding-top: 12px;
+}
+.controls-label {
+  font-size: 0.6rem;
+  color: #3a5a70;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.controls-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ctrl-btn {
+  flex: 1;
+  padding: 7px 6px;
+  border-radius: 4px;
+  border: 1px solid;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s;
+  min-width: 80px;
+}
+.ctrl-occupied {
+  border-color: rgba(0, 212, 255, 0.3);
+  color: #00d4ff;
+  background: rgba(0, 212, 255, 0.05);
+}
+.ctrl-occupied:hover, .ctrl-occupied.ctrl-active {
+  background: rgba(0, 212, 255, 0.15);
+  border-color: #00d4ff;
+}
+.ctrl-empty {
+  border-color: rgba(0, 212, 100, 0.3);
+  color: #00d464;
+  background: rgba(0, 212, 100, 0.05);
+}
+.ctrl-empty:hover, .ctrl-empty.ctrl-active {
+  background: rgba(0, 212, 100, 0.15);
+  border-color: #00d464;
+}
+.ctrl-uncertain {
+  border-color: rgba(255, 190, 50, 0.3);
+  color: #ffbe32;
+  background: rgba(255, 190, 50, 0.05);
+}
+.ctrl-uncertain:hover, .ctrl-uncertain.ctrl-active {
+  background: rgba(255, 190, 50, 0.15);
+  border-color: #ffbe32;
+}

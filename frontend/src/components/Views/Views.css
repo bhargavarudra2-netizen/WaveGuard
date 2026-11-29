@@ -1,0 +1,349 @@
+/* ============================================================
+   Views.css — Shared Styles for Observatory Tab Views
+   ============================================================ */
+
+.view-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 24px;
+  height: 100%;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+  border-bottom: 1px solid #091d30;
+  padding-bottom: 12px;
+}
+
+.view-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #00d4ff;
+  letter-spacing: 0.12em;
+  font-family: 'Courier New', monospace;
+  text-transform: uppercase;
+}
+
+.view-title {
+  margin: 3px 0 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #eaf4fb;
+  letter-spacing: 0.01em;
+}
+
+.view-pill {
+  background: rgba(0, 212, 255, 0.05);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  color: #00d4ff;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-family: 'Courier New', monospace;
+}
+
+/* Metric boxes grid */
+.view-grid-top {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.view-metric-box {
+  background: #040e1b;
+  border: 1px solid #0b2238;
+  border-radius: 6px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metric-box-label {
+  font-size: 0.62rem;
+  color: #4b7394;
+  letter-spacing: 0.08em;
+  font-family: 'Courier New', monospace;
+}
+
+.metric-box-val {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #00d4ff;
+  font-family: 'Courier New', monospace;
+}
+
+.metric-box-sub {
+  font-size: 0.65rem;
+  color: #557b99;
+}
+
+/* 2-column view */
+.view-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.view-card-full {
+  background: #040e1b;
+  border: 1px solid #0b2238;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.card-header-simple {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #c8e6f5;
+  margin-bottom: 12px;
+}
+
+.mono-sub {
+  font-size: 0.68rem;
+  color: #4b7394;
+  font-family: 'Courier New', monospace;
+}
+
+.chart-wrapper-h300 {
+  width: 100%;
+}
+
+/* History table */
+.history-table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.75rem;
+}
+
+.history-table th {
+  background: #030a14;
+  color: #4b7394;
+  padding: 10px 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-family: 'Courier New', monospace;
+  border-bottom: 1px solid #0b2238;
+}
+
+.history-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #081a2b;
+  color: #a4c2d6;
+}
+
+.history-table tr:hover td {
+  background: rgba(0, 212, 255, 0.03);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+}
+
+.status-badge--occupied  { background: rgba(255, 159, 67, 0.15); color: #ff9f43; border: 1px solid rgba(255, 159, 67, 0.3); }
+.status-badge--empty     { background: rgba(0, 212, 100, 0.15); color: #00d464; border: 1px solid rgba(0, 212, 100, 0.3); }
+.status-badge--uncertain { background: rgba(255, 190, 50, 0.15); color: #ffbe32; border: 1px solid rgba(255, 190, 50, 0.3); }
+.status-badge--movement  { background: rgba(0, 212, 255, 0.15); color: #00d4ff; border: 1px solid rgba(0, 212, 255, 0.3); }
+.status-badge--info      { background: rgba(75, 115, 148, 0.15); color: #7ba3be; border: 1px solid rgba(75, 115, 148, 0.3); }
+
+.filter-pill-group {
+  display: flex;
+  gap: 6px;
+}
+
+.filter-btn {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #040e1b;
+  border: 1px solid #0b2238;
+  color: #557b99;
+  font-size: 0.65rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-btn--active {
+  background: rgba(0, 212, 255, 0.12);
+  border-color: #00d4ff;
+  color: #00d4ff;
+}
+
+/* AI Assistant */
+.assistant-container {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+}
+
+.assistant-sidebar-topics {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.topics-heading {
+  font-size: 0.68rem;
+  color: #4b7394;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.topic-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #040e1b;
+  border: 1px solid #0b2238;
+  color: #8dafc7;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.topic-btn:hover, .topic-btn--active {
+  border-color: #00d4ff;
+  color: #ffffff;
+  background: rgba(0, 212, 255, 0.06);
+}
+
+.assistant-chat-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #040e1b;
+  border: 1px solid #0b2238;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.chat-msg {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.chat-msg--user {
+  background: rgba(0, 212, 255, 0.04);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+}
+
+.chat-msg--assistant {
+  background: #020813;
+  border: 1px solid #0a2034;
+}
+
+.msg-avatar {
+  font-size: 0.62rem;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  color: #00d4ff;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.msg-avatar--ai {
+  color: #a064ff;
+}
+
+.msg-content {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #cce4f5;
+}
+
+/* Settings Form */
+.settings-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.field-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #4b7394;
+  font-family: 'Courier New', monospace;
+}
+
+.field-input {
+  background: #020711;
+  border: 1px solid #0b2238;
+  border-radius: 4px;
+  padding: 8px 10px;
+  color: #00d4ff;
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+}
+
+/* Documentation Grid */
+.doc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.doc-card {
+  background: #040e1b;
+  border: 1px solid #0b2238;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.doc-card-title {
+  margin: 0 0 8px 0;
+  color: #00d4ff;
+  font-size: 0.9rem;
+}
+
+.doc-card-body {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #92b6cf;
+}
+
+.doc-card-formula {
+  margin-top: 10px;
+  background: #020711;
+  border: 1px solid #0b2238;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  color: #ffbe32;
+  font-size: 0.72rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .view-grid-top { grid-template-columns: repeat(2, 1fr); }
+  .view-two-col { grid-template-columns: 1fr; }
+  .assistant-container { grid-template-columns: 1fr; }
+  .doc-grid { grid-template-columns: 1fr; }
+}

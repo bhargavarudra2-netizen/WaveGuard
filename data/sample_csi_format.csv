@@ -1,0 +1,34 @@
+# ESPRESSIF OFFICIAL CSI OUTPUT FORMAT REFERENCE (ESP-CSI)
+# Source of truth: esp-csi/examples/get-started/csi_recv/main/app_main.c
+#
+# Field Definitions:
+# 1.  type: Packet type identifier ('CSI_DATA')
+# 2.  id: Frame sequence / packet counter (integer)
+# 3.  mac: Transmitter MAC address (e.g., 1a:2b:3c:4d:5e:6f)
+# 4.  rssi: Received Signal Strength Indication in dBm (e.g., -55)
+# 5.  rate: PHY transmission rate
+# 6.  sig_mode: Signal mode (0: non-HT, 1: HT, 2: VHT, 3: HE)
+# 7.  mcs: Modulation and Coding Scheme index (0 to 7)
+# 8.  bandwidth: Channel bandwidth (0: 20MHz, 1: 40MHz)
+# 9.  smoothing: Channel estimate smoothing applied
+# 10. not_sounding: Sounding packet flag
+# 11. aggregation: A-MPDU aggregation flag
+# 12. stbc: Space-time block coding applied
+# 13. fec_coding: Forward Error Correction coding
+# 14. sgi: Short Guard Interval flag
+# 15. noise_floor: RF noise floor in dBm (e.g., -96)
+# 16. ampdu_cnt: Aggregated MPDU count
+# 17. channel: Primary 2.4 GHz channel number (1 to 14)
+# 18. secondary_channel: Secondary channel offset (0: none, 1: above, 2: below)
+# 19. local_timestamp: Internal hardware microsecond timestamp
+# 20. ant: Antenna identifier
+# 21. sig_len: Length of the received signal frame
+# 22. rx_state: Hardware receive status
+# 23. len: Number of raw CSI bytes in the data payload
+# 24. first_word: First subcarrier byte identifier
+# 25. data: Raw subcarrier array enclosed in brackets [I0, Q0, I1, Q1, ...]
+type,id,mac,rssi,rate,sig_mode,mcs,bandwidth,smoothing,not_sounding,aggregation,stbc,fec_coding,sgi,noise_floor,ampdu_cnt,channel,secondary_channel,local_timestamp,ant,sig_len,rx_state,len,first_word,data
+CSI_DATA,1,30:ae:a4:07:0b:84,-52,11,1,7,0,1,0,0,0,0,0,-95,0,11,0,10534200,0,60,0,128,0,"[-1, 3, 2, -4, 0, 5, -2, 6, 1, 4, -3, 2, 0, -5, 4, 1, -2, 3, 5, -1, -3, 2, 4, -2, 1, 5, -3, 4, 2, -1, 0, 3, -4, 2, 5, -1, -2, 4, 3, 0, -1, 2, 4, -3, 1, 5, -2, 4, 0, -3, 2, 4, -1, 3, 2, -4, 0, 5, -2, 6, 1, 4, -3, 2, 0, -5, 4, 1, -2, 3, 5, -1, -3, 2, 4, -2, 1, 5, -3, 4, 2, -1, 0, 3, -4, 2, 5, -1, -2, 4, 3, 0, -1, 2, 4, -3, 1, 5, -2, 4, 0, -3, 2, 4, -1, 3, 2, -4, 0, 5, -2, 6, 1, 4, -3, 2, 0, -5, 4, 1, -2, 3, 5, -1, -3, 2, 4, -2]"
+CSI_DATA,2,30:ae:a4:07:0b:84,-52,11,1,7,0,1,0,0,0,0,0,-95,0,11,0,10554200,0,60,0,128,0,"[-1, 4, 2, -3, 0, 5, -2, 6, 2, 4, -3, 2, 0, -4, 4, 1, -2, 3, 5, -1, -3, 2, 4, -2, 1, 5, -3, 4, 2, -1, 0, 3, -4, 2, 5, -1, -2, 4, 3, 0, -1, 2, 4, -3, 1, 5, -2, 4, 0, -3, 2, 4, -1, 4, 2, -3, 0, 5, -2, 6, 2, 4, -3, 2, 0, -4, 4, 1, -2, 3, 5, -1, -3, 2, 4, -2, 1, 5, -3, 4, 2, -1, 0, 3, -4, 2, 5, -1, -2, 4, 3, 0, -1, 2, 4, -3, 1, 5, -2, 4, 0, -3, 2, 4, -1, 4, 2, -3, 0, 5, -2, 6, 2, 4, -3, 2, 0, -4, 4, 1, -2, 3, 5, -1, -3, 2, 4, -2]"
+CSI_DATA,3,30:ae:a4:07:0b:84,-53,11,1,7,0,1,0,0,0,0,0,-96,0,11,0,10574200,0,60,0,128,0,"[-2, 3, 1, -4, 1, 5, -1, 6, 1, 5, -2, 2, 1, -5, 3, 2, -2, 4, 4, -1, -2, 3, 3, -2, 2, 4, -2, 5, 1, -1, 1, 3, -3, 2, 4, -1, -1, 4, 2, 1, -2, 2, 3, -3, 2, 4, -1, 5, 1, -3, 1, 5, -2, 3, 1, -4, 1, 5, -1, 6, 1, 5, -2, 2, 1, -5, 3, 2, -2, 4, 4, -1, -2, 3, 3, -2, 2, 4, -2, 5, 1, -1, 1, 3, -3, 2, 4, -1, -1, 4, 2, 1, -2, 2, 3, -3, 2, 4, -1, 5, 1, -3, 1, 5, -2, 3, 1, -4, 1, 5, -1, 6, 1, 5, -2, 2, 1, -5, 3, 2, -2, 4, 4, -1, -2, 3, 3, -2]"
+

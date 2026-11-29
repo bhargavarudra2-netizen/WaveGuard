@@ -1,0 +1,189 @@
+// ============================================================
+// Sidebar.tsx — Left navigation sidebar for WAVEGUARD Observatory
+// ============================================================
+
+import React from 'react';
+import type { ActiveTab } from '../types/dashboard';
+import './Sidebar.css';
+
+interface SidebarProps {
+  activeTab: ActiveTab;
+  onSelectTab: (tab: ActiveTab) => void;
+  isOpenMobile: boolean;
+  onCloseMobile: () => void;
+  isSimulated?: boolean;
+}
+
+interface NavItem {
+  id: ActiveTab;
+  label: string;
+  icon: React.ReactNode;
+}
+
+export default function Sidebar({
+  activeTab,
+  onSelectTab,
+  isOpenMobile,
+  onCloseMobile,
+  isSimulated = true,
+}: SidebarProps) {
+  const navItems: NavItem[] = [
+    {
+      id: 'command',
+      label: 'Command Center',
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 3v4" />
+          <path d="M12 17v4" />
+          <path d="M3 12h4" />
+          <path d="M17 12h4" />
+          <circle cx="12" cy="12" r="3" fill="currentColor" fillOpacity="0.2" />
+        </svg>
+      ),
+    },
+    {
+      id: 'observatory',
+      label: 'Signal Observatory',
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+          <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+          <circle cx="12" cy="12" r="2" fill="currentColor" />
+          <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+          <path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1" />
+        </svg>
+      ),
+    },
+    {
+      id: 'monitoring',
+      label: 'Room Monitoring',
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <circle cx="9" cy="9" r="2" />
+          <path d="M15 15h.01" />
+          <path d="M15 9h.01" />
+          <path d="M9 15h.01" />
+        </svg>
+      ),
+    },
+    {
+      id: 'history',
+      label: 'Activity History',
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>
+      ),
+    },
+    {
+      id: 'analytics',
+      label: 'Analytics',
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg>
+      ),
+    },
+    {
+      id: 'assistant',
+      label: 'Claude Assistant',
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
+        </svg>
+      ),
+    },
+    {
+      id: 'settings',
+      label: 'System Settings',
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      ),
+    },
+    {
+      id: 'docs',
+      label: 'Documentation',
+      icon: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+      ),
+    },
+  ];
+
+  return (
+    <>
+      {/* Mobile backdrop */}
+      {isOpenMobile && (
+        <div className="sidebar-backdrop" onClick={onCloseMobile} />
+      )}
+
+      <aside className={`wg-sidebar ${isOpenMobile ? 'sidebar--open-mobile' : ''}`}>
+        {/* Brand header */}
+        <div className="sidebar-brand">
+          <div className="sidebar-logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+              <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+              <circle cx="12" cy="20" r="1.2" fill="#00d4ff" />
+            </svg>
+          </div>
+          <div className="sidebar-brand-text">
+            <div className="sidebar-brand-title">WAVEGUARD</div>
+            <div className="sidebar-brand-sub">CSI OBSERVATORY</div>
+          </div>
+        </div>
+
+        {/* Status Pill Badge */}
+        <div className="sidebar-pill-wrap">
+          <div className="sidebar-sim-badge">
+            <span className="sim-dot" />
+            <span>{isSimulated ? 'SIMULATED DATA' : 'HARDWARE LIVE'}</span>
+          </div>
+        </div>
+
+        {/* Navigation items list */}
+        <nav className="sidebar-nav" aria-label="Observatory Navigation">
+          {navItems.map((item) => {
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`sidebar-nav-item ${isActive ? 'sidebar-nav-item--active' : ''}`}
+                onClick={() => {
+                  onSelectTab(item.id);
+                  onCloseMobile();
+                }}
+              >
+                <span className="nav-item-icon">{item.icon}</span>
+                <span className="nav-item-label">{item.label}</span>
+                {isActive && <span className="nav-item-active-indicator" />}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Sidebar footer */}
+        <div className="sidebar-footer">
+          <div className="sidebar-backend-status">
+            <span className="status-dot-green" />
+            <span className="backend-text">Backend online</span>
+          </div>
+          <div className="sidebar-build-info">
+            Build 0.9.4 · Lab environment
+          </div>
+        </div>
+      </aside>
+    </>
+  );
+}

@@ -1,0 +1,115 @@
+/* SignalMonitor.css */
+
+.signal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.signal-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sim-label {
+  font-size: 0.62rem;
+  color: #ffbe32;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 190, 50, 0.25);
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(255, 190, 50, 0.06);
+}
+
+.live-badge {
+  font-size: 0.65rem;
+  color: #ff4444;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Stats row */
+.signal-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 8px;
+  background: #060f1a;
+  border: 1px solid #0d2d44;
+  border-radius: 6px;
+}
+
+.stat-label {
+  font-size: 0.6rem;
+  color: #3a5a70;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #00d4ff;
+  font-family: 'Courier New', monospace;
+}
+
+/* Chart area */
+.chart-container {
+  width: 100%;
+  min-height: 200px;
+}
+
+/* Custom tooltip */
+.chart-tooltip {
+  background: #05101e;
+  border: 1px solid #0d2d44;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.72rem;
+}
+.tooltip-time {
+  color: #5a7f9a;
+  margin: 0 0 4px;
+  font-family: 'Courier New', monospace;
+}
+.tooltip-row {
+  margin: 2px 0;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+/* Disclaimer */
+.signal-disclaimer {
+  font-size: 0.65rem;
+  color: #3a5a70;
+  line-height: 1.4;
+  border-top: 1px solid #0d2d44;
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .signal-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

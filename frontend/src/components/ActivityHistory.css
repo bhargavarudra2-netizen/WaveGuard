@@ -1,0 +1,109 @@
+/* ActivityHistory.css */
+
+.activity-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.activity-count {
+  font-size: 0.65rem;
+  color: #3a5a70;
+  letter-spacing: 0.05em;
+}
+
+/* Scrollable log list */
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+
+  /* Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: #0d2d44 transparent;
+}
+.activity-list::-webkit-scrollbar {
+  width: 4px;
+}
+.activity-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.activity-list::-webkit-scrollbar-thumb {
+  background: #0d2d44;
+  border-radius: 2px;
+}
+
+.activity-empty {
+  font-size: 0.75rem;
+  color: #3a5a70;
+  text-align: center;
+  padding: 24px 0;
+}
+
+/* Individual log entry */
+.activity-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 5px;
+  border-left: 3px solid;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  animation: slide-in 0.3s ease;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.entry-icon {
+  font-style: normal;
+  flex-shrink: 0;
+  line-height: 1.4;
+  font-size: 0.85rem;
+}
+.entry-text {
+  color: #8aabb8;
+  flex: 1;
+}
+
+/* Per-status styles */
+.entry--occupied {
+  background: rgba(0, 212, 255, 0.05);
+  border-color: #00d4ff;
+  color: #00d4ff;
+}
+.entry--empty {
+  background: rgba(0, 212, 100, 0.05);
+  border-color: #00d464;
+  color: #00d464;
+}
+.entry--uncertain {
+  background: rgba(255, 190, 50, 0.05);
+  border-color: #ffbe32;
+  color: #ffbe32;
+}
+.entry--movement {
+  background: rgba(160, 100, 255, 0.05);
+  border-color: #a064ff;
+  color: #a064ff;
+}
+.entry--info {
+  background: rgba(90, 127, 154, 0.05);
+  border-color: #3a5a70;
+  color: #5a7f9a;
+}
+
+.activity-note {
+  font-size: 0.63rem;
+  color: #3a5a70;
+  margin: 0;
+  border-top: 1px solid #0d2d44;
+  padding-top: 10px;
+}

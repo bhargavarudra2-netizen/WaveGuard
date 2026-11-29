@@ -1,0 +1,127 @@
+/* ============================================================
+   index.css — Global base styles for WAVEGUARD Observatory
+   ============================================================ */
+
+/* CSS custom properties (design tokens) */
+:root {
+  /* Backgrounds */
+  --bg-primary:   #04090f;
+  --bg-card:      #07111e;
+  --bg-elevated:  #060f1a;
+
+  /* Borders */
+  --border-subtle: #0d2d44;
+  --border-faint:  #0a2030;
+
+  /* Accent colors */
+  --cyan:    #00d4ff;
+  --green:   #00d464;
+  --amber:   #ffbe32;
+  --purple:  #a064ff;
+  --blue:    #00b4ff;
+  --red:     #ff5050;
+
+  /* Text */
+  --text-primary:   #c8e6f5;
+  --text-secondary: #5a7f9a;
+  --text-muted:     #3a5a70;
+  --text-dim:       #2a4a60;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Courier New', Consolas, 'Liberation Mono', monospace;
+}
+
+/* ---- Reset & base ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  color-scheme: dark;
+}
+
+/* #root takes full viewport */
+#root {
+  height: 100vh;
+  max-height: 100vh;
+  width: 100vw;
+  max-width: 100vw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Typography resets ---- */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+p {
+  margin: 0;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- Links ---- */
+a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Buttons: global reset so components style from scratch ---- */
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  outline: none;
+}
+button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* ---- Code ---- */
+code {
+  font-family: var(--font-mono);
+}
+
+/* ---- Utility: visually hidden (accessibility) ---- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

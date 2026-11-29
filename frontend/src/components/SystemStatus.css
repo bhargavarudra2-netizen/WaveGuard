@@ -1,0 +1,110 @@
+/* SystemStatus.css */
+
+.system-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Status rows */
+.system-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sysrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 10px;
+  border-radius: 4px;
+  background: #060f1a;
+  border: 1px solid #0a2030;
+}
+
+.sysrow-label {
+  font-size: 0.72rem;
+  color: #5a7f9a;
+  letter-spacing: 0.03em;
+}
+
+.sysrow-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-family: 'Courier New', monospace;
+}
+
+.sysrow-value--on    { color: #00d464; }
+.sysrow-value--off   { color: #ff5050; }
+.sysrow-value--neutral { color: #00b4ff; }
+
+.sysrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sysrow-dot--green { background: #00d464; }
+.sysrow-dot--red   { background: #ff5050; }
+
+/* Disclaimer box */
+.system-disclaimer-box {
+  padding: 10px 12px;
+  background: rgba(255, 80, 80, 0.06);
+  border: 1px solid rgba(255, 80, 80, 0.2);
+  border-radius: 5px;
+}
+.sys-disclaimer-title {
+  margin: 0 0 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #ff7070;
+  letter-spacing: 0.04em;
+}
+.sys-disclaimer-text {
+  margin: 0;
+  font-size: 0.65rem;
+  color: #7a4a4a;
+  line-height: 1.5;
+}
+
+/* Future integration note */
+.system-integration-note {
+  padding: 10px 12px;
+  background: rgba(0, 212, 255, 0.04);
+  border: 1px solid rgba(0, 212, 255, 0.12);
+  border-radius: 5px;
+}
+.int-note-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #3a6a80;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+.int-note-list {
+  margin: 0;
+  padding-left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.int-note-list li {
+  font-size: 0.63rem;
+  color: #3a5a70;
+  line-height: 1.4;
+}
+.int-note-list code {
+  color: #5a9ab8;
+  font-family: 'Courier New', monospace;
+  background: rgba(0, 212, 255, 0.07);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 0.62rem;
+}

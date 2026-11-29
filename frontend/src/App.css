@@ -1,0 +1,81 @@
+/* ============================================================
+   App.css — WAVEGUARD Observatory Master Layout Styles
+   ============================================================ */
+
+/* Global container: 100vw × 100vh, absolutely zero unwanted overflow */
+.app-layout {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  background: #020711;
+  color: #cce4f5;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Main Viewport on the right of the sidebar */
+.main-viewport {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-height: 100vh;
+  background: #020711;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* View Content: fills remaining vertical height */
+.view-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   Shared Card & Utility Styles
+   ============================================================ */
+
+.wg-card {
+  background: #040e1b;
+  border: 1px solid #0b2238;
+  border-radius: 6px;
+  padding: 16px 20px;
+  box-sizing: border-box;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.card-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #4b7394;
+  letter-spacing: 0.1em;
+  font-family: 'Courier New', monospace;
+  text-transform: uppercase;
+}
+
+.card-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00d4ff;
+  box-shadow: 0 0 6px #00d4ff;
+  animation: live-dot-pulse 1.8s infinite ease-in-out;
+}
+
+@keyframes live-dot-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
