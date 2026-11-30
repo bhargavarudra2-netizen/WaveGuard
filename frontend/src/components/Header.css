@@ -1,13 +1,14 @@
 /* ============================================================
-   Header.css — Compact Topbar Styling
+   Header.css — Compact Topbar Styling with Hamburger Toggle
+   Futuristic Industrial Cybersecurity Theme
    ============================================================ */
 
 .topbar-root {
-  height: 52px;
-  min-height: 52px;
-  padding: 0 24px;
-  background: #030812;
-  border-bottom: 1px solid #0a1c2d;
+  height: 48px;
+  min-height: 48px;
+  padding: 0 18px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--sidebar-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -16,123 +17,153 @@
   z-index: 50;
 }
 
-.mobile-menu-btn {
-  display: none;
-  background: transparent;
-  border: none;
-  color: #00d4ff;
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Professional outline Hamburger Menu Button */
+.hamburger-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-secondary);
   cursor: pointer;
-  padding: 6px;
-  margin-right: 12px;
+  padding: 0;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.hamburger-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(0, 229, 160, 0.08);
+  box-shadow: 0 0 10px rgba(0, 229, 160, 0.2);
+}
+
+.hamburger-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.hamburger-btn:active {
+  transform: scale(0.95);
+}
+
+.hamburger-icon {
+  transition: transform 0.2s ease;
 }
 
 .topbar-title-block {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .topbar-category {
-  font-size: 0.62rem;
+  font-size: 10px;
   font-weight: 700;
-  color: #00d4ff;
-  letter-spacing: 0.12em;
-  font-family: 'Courier New', monospace;
+  color: var(--secondary);
   text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
 }
 
 .topbar-subtitle {
-  font-size: 0.85rem;
+  font-size: 13px;
   font-weight: 500;
-  color: #eaf4fb;
+  color: var(--text);
   letter-spacing: 0.01em;
 }
 
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .topbar-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  font-family: 'Courier New', monospace;
-  letter-spacing: 0.08em;
+  gap: 7px;
+  padding: 3px 9px;
+  border-radius: var(--radius);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .topbar-badge--online {
-  background: rgba(0, 212, 100, 0.08);
-  border: 1px solid rgba(0, 212, 100, 0.25);
-  color: #00d464;
+  background: rgba(0, 229, 160, 0.06);
+  border: 1px solid rgba(0, 229, 160, 0.35);
+  color: var(--primary);
+  box-shadow: 0 0 8px rgba(0, 229, 160, 0.1);
 }
 
-.dot-green-pulse {
+.dot-green {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #00d464;
-  box-shadow: 0 0 6px #00d464;
-  animation: pulse-green 1.8s infinite ease-in-out;
-}
-
-@keyframes pulse-green {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
+  background: var(--primary);
+  box-shadow: 0 0 6px var(--primary);
 }
 
 .topbar-clock {
   padding: 3px 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
 .clock-digits {
-  font-family: 'Courier New', monospace;
-  font-size: 0.88rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 600;
-  color: #cce4f5;
-  letter-spacing: 0.06em;
+  color: var(--text);
+  letter-spacing: 0.05em;
 }
 
 .topbar-btn-sim {
-  padding: 5px 12px;
-  border-radius: 4px;
-  border: 1px solid;
-  font-size: 0.7rem;
+  padding: 4px 12px;
+  border-radius: var(--radius);
+  font-size: 11px;
   font-weight: 600;
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .btn--pause {
-  background: rgba(255, 80, 80, 0.08);
-  border-color: rgba(255, 80, 80, 0.3);
-  color: #ff7070;
+  background: rgba(255, 69, 69, 0.06);
+  border: 1px solid rgba(255, 69, 69, 0.4);
+  color: var(--alert);
 }
 .btn--pause:hover {
-  background: rgba(255, 80, 80, 0.18);
-  border-color: #ff7070;
+  background: rgba(255, 69, 69, 0.15);
+  box-shadow: 0 0 8px rgba(255, 69, 69, 0.25);
 }
 
 .btn--resume {
-  background: rgba(0, 212, 100, 0.08);
-  border-color: rgba(0, 212, 100, 0.3);
-  color: #00d464;
+  background: rgba(0, 229, 160, 0.06);
+  border: 1px solid rgba(0, 229, 160, 0.4);
+  color: var(--primary);
 }
 .btn--resume:hover {
-  background: rgba(0, 212, 100, 0.18);
-  border-color: #00d464;
+  background: rgba(0, 229, 160, 0.15);
+  box-shadow: 0 0 8px rgba(0, 229, 160, 0.25);
 }
 
 @media (max-width: 900px) {
-  .mobile-menu-btn {
-    display: flex;
-  }
   .topbar-root {
     padding: 0 14px;
   }

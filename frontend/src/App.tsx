@@ -55,6 +55,7 @@ const TICK_INTERVAL_MS = 1400;
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('command');
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isRunning, setIsRunning] = useState(true);
 
   const [occupancy, setOccupancy] = useState<OccupancyStatus>('OCCUPIED');
@@ -142,6 +143,14 @@ export default function App() {
     setIsRunning((prev) => !prev);
   }, []);
 
+  const handleToggleSidebar = useCallback(() => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 900) {
+      setIsMobileSidebarOpen((prev) => !prev);
+    } else {
+      setIsSidebarCollapsed((prev) => !prev);
+    }
+  }, []);
+
   const handleForceState = useCallback((state: OccupancyStatus) => {
     setOccupancy(state);
     setActivityLog((prev) => {
@@ -207,6 +216,8 @@ export default function App() {
         onSelectTab={setActiveTab}
         isOpenMobile={isMobileSidebarOpen}
         onCloseMobile={() => setIsMobileSidebarOpen(false)}
+        isCollapsed={isSidebarCollapsed}
+        onToggleCollapse={handleToggleSidebar}
         isSimulated={true}
       />
 
@@ -217,7 +228,8 @@ export default function App() {
           activeTab={activeTab}
           isRunning={isRunning}
           onToggleSimulation={handleToggleSimulation}
-          onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
+          onToggleSidebar={handleToggleSidebar}
+          isSidebarCollapsed={isSidebarCollapsed}
         />
 
         {/* Dynamic View Content */}

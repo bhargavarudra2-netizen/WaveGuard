@@ -19,21 +19,21 @@ const STATUS_CONFIG: Record<
 > = {
   OCCUPIED: {
     label: 'OCCUPIED',
-    color: '#00d4ff',
+    color: '#00E5A0',
     colorClass: 'status--occupied',
     icon: '👤',
     description: 'Human presence detected in monitored space',
   },
   EMPTY: {
     label: 'EMPTY',
-    color: '#00d464',
+    color: '#168BFF',
     colorClass: 'status--empty',
     icon: '○',
     description: 'No human presence detected',
   },
   UNCERTAIN: {
     label: 'UNCERTAIN',
-    color: '#ffbe32',
+    color: '#FF4545',
     colorClass: 'status--uncertain',
     icon: '?',
     description: 'Detection confidence is low — assessing…',

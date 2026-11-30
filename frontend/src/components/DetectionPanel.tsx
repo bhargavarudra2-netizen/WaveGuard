@@ -87,7 +87,7 @@ export default function DetectionPanel({ detection }: DetectionPanelProps) {
         <div className="det-confidence-track">
           <div
             className="det-confidence-fill"
-            style={{ width: `${pct}%`, '--conf-color': pct >= 70 ? '#00d4ff' : pct >= 50 ? '#ffbe32' : '#ff5050' } as React.CSSProperties}
+            style={{ width: `${pct}%` }}
           />
         </div>
       </div>

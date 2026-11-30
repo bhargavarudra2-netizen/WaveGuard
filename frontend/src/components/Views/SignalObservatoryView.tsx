@@ -76,14 +76,14 @@ export default function SignalObservatoryView({ signalHistory }: SignalObservato
         <div className="chart-wrapper-h300">
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={subcarriers} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-              <CartesianGrid stroke="#0b243b" strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="index" tick={{ fill: '#3d6180', fontSize: 10 }} tickLine={false} interval={7} />
-              <YAxis tick={{ fill: '#3d6180', fontSize: 10 }} tickLine={false} axisLine={false} />
+              <CartesianGrid stroke="#131E27" strokeDasharray="3 3" vertical={false} />
+              <XAxis dataKey="index" tick={{ fill: '#607282', fontSize: 10, fontFamily: 'monospace' }} tickLine={false} interval={7} />
+              <YAxis tick={{ fill: '#607282', fontSize: 10, fontFamily: 'monospace' }} tickLine={false} axisLine={false} />
               <Tooltip
-                contentStyle={{ background: '#030a14', border: '1px solid #0f3554', fontSize: '11px' }}
+                contentStyle={{ background: '#0B1014', border: '1px solid #162430', borderRadius: '2px', color: '#E1E7EC', fontSize: '11px', boxShadow: '0 4px 14px rgba(0,0,0,0.7)' }}
                 labelFormatter={(val) => `Subcarrier #${val}`}
               />
-              <Bar dataKey="amplitude" fill="#00d4ff" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="amplitude" fill="#168BFF" radius={[1, 1, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

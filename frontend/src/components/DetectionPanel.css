@@ -1,23 +1,42 @@
-/* DetectionPanel.css */
+/* ============================================================
+   DetectionPanel.css — Human Presence & Movement Detection
+   Futuristic Industrial Cybersecurity Theme
+   ============================================================ */
 
 .detection-card {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-panel);
+}
+
+.detection-card .card-header .card-label {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .det-mode-badge {
-  font-size: 0.6rem;
+  font-size: 10px;
   font-weight: 700;
-  color: #ffbe32;
-  letter-spacing: 0.08em;
-  border: 1px solid rgba(255,190,50,0.3);
-  padding: 2px 7px;
-  border-radius: 3px;
-  background: rgba(255,190,50,0.06);
+  color: var(--secondary);
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(22, 139, 255, 0.3);
+  padding: 3px 8px;
+  border-radius: var(--radius);
+  background: rgba(22, 139, 255, 0.06);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
 }
 
-/* 2×2 metric grid */
+/* 2×2 metric grid — Industrial telemetry tiles */
 .detection-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -28,63 +47,64 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
-  padding: 14px 10px;
-  border-radius: 6px;
-  border: 1px solid;
+  gap: 4px;
+  padding: 12px 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
   text-align: center;
-  transition: border-color 0.3s;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  transition: border-color 0.15s ease;
 }
 
-/* Per-state colours */
-.det-metric--yes {
-  border-color: rgba(0, 212, 255, 0.3);
-  background: rgba(0, 212, 255, 0.05);
-  color: #00d4ff;
-}
-.det-metric--no {
-  border-color: rgba(90, 127, 154, 0.3);
-  background: rgba(90, 127, 154, 0.05);
-  color: #5a7f9a;
-}
-.det-metric--movement {
-  border-color: rgba(255, 190, 50, 0.3);
-  background: rgba(255, 190, 50, 0.05);
-  color: #ffbe32;
-}
-.det-metric--still {
-  border-color: rgba(90, 127, 154, 0.3);
-  background: rgba(90, 127, 154, 0.05);
-  color: #5a7f9a;
-}
-.det-metric--confidence {
-  border-color: rgba(0, 212, 100, 0.3);
-  background: rgba(0, 212, 100, 0.05);
-  color: #00d464;
-}
-.det-metric--signal {
-  border-color: rgba(160, 100, 255, 0.3);
-  background: rgba(160, 100, 255, 0.05);
-  color: #a064ff;
+.det-metric:hover {
+  border-color: rgba(22, 139, 255, 0.3);
 }
 
 .det-metric-icon {
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   line-height: 1;
+  color: var(--muted);
 }
+
 .det-metric-label {
-  font-size: 0.6rem;
+  font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #4a6a80;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-weight: 600;
 }
+
 .det-metric-value {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  font-family: 'Courier New', monospace;
+  letter-spacing: 0.02em;
+  font-family: var(--font-mono);
+  color: var(--text);
 }
-.det-confidence-value { color: #00d464; }
+
+.det-metric--yes .det-metric-value {
+  color: var(--primary);
+  text-shadow: 0 0 8px rgba(0, 229, 160, 0.3);
+}
+
+.det-metric--yes .det-metric-icon {
+  color: var(--primary);
+}
+
+.det-metric--movement .det-metric-value {
+  color: var(--secondary);
+  text-shadow: 0 0 8px rgba(22, 139, 255, 0.3);
+}
+
+.det-metric--movement .det-metric-icon {
+  color: var(--secondary);
+}
+
+.det-confidence-value {
+  color: var(--primary);
+}
 
 /* Confidence bar */
 .det-confidence-bar-wrap {
@@ -92,28 +112,38 @@
   flex-direction: column;
   gap: 6px;
 }
+
 .det-confidence-label-row {
   display: flex;
   justify-content: space-between;
-  font-size: 0.7rem;
-  color: #5a7f9a;
+  font-size: 11px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
+
 .det-confidence-pct {
-  color: #c8e6f5;
+  color: var(--primary);
   font-weight: 700;
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-mono);
 }
+
 .det-confidence-track {
-  height: 5px;
-  background: #0d2d44;
-  border-radius: 3px;
+  height: 6px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   overflow: hidden;
 }
+
 .det-confidence-fill {
   height: 100%;
-  background: var(--conf-color, #00d4ff);
-  border-radius: 3px;
-  transition: width 0.6s ease, background 0.4s ease;
+  background: var(--primary);
+  border-radius: var(--radius);
+  transition: width 0.4s ease;
+  box-shadow: 0 0 8px rgba(0, 229, 160, 0.4);
 }
 
 /* Status line */
@@ -121,57 +151,58 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
-  border-radius: 5px;
-  font-size: 0.72rem;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
 }
+
 .det-status-dot {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   flex-shrink: 0;
 }
 
 .det-status--active {
-  background: rgba(255, 190, 50, 0.08);
-  border: 1px solid rgba(255, 190, 50, 0.2);
-  color: #ffbe32;
+  border-color: rgba(0, 229, 160, 0.3);
+  background: rgba(0, 229, 160, 0.05);
+  color: var(--primary);
 }
 .det-status--active .det-status-dot {
-  background: #ffbe32;
-  animation: pulse-yellow 1.5s infinite;
+  background: var(--primary);
+  box-shadow: 0 0 6px var(--primary);
 }
 
 .det-status--static {
-  background: rgba(0, 212, 255, 0.07);
-  border: 1px solid rgba(0, 212, 255, 0.2);
-  color: #00d4ff;
+  border-color: rgba(22, 139, 255, 0.3);
+  background: rgba(22, 139, 255, 0.05);
+  color: var(--secondary);
 }
 .det-status--static .det-status-dot {
-  background: #00d4ff;
+  background: var(--secondary);
+  box-shadow: 0 0 6px var(--secondary);
 }
 
 .det-status--clear {
-  background: rgba(0, 212, 100, 0.07);
-  border: 1px solid rgba(0, 212, 100, 0.2);
-  color: #00d464;
+  border-color: var(--border);
+  color: var(--text-secondary);
 }
 .det-status--clear .det-status-dot {
-  background: #00d464;
-}
-
-@keyframes pulse-yellow {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+  background: var(--muted);
 }
 
 .det-disclaimer {
-  font-size: 0.63rem;
-  color: #3a5a70;
+  font-size: 10px;
+  color: var(--muted);
   line-height: 1.4;
   margin: 0;
-  border-top: 1px solid #0d2d44;
+  border-top: 1px solid var(--border-subtle);
   padding-top: 10px;
+  font-family: var(--font-mono);
 }

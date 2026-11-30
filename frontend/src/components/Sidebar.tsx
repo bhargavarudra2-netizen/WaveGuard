@@ -1,9 +1,10 @@
 // ============================================================
 // Sidebar.tsx — Left navigation sidebar for WAVEGUARD Observatory
+// Features Official WAVEGUARD Logo & Collapsible Rails
 // ============================================================
 
-import React from 'react';
 import type { ActiveTab } from '../types/dashboard';
+import waveguardShield from '../assets/waveguard-shield.png';
 import './Sidebar.css';
 
 interface SidebarProps {
@@ -11,6 +12,8 @@ interface SidebarProps {
   onSelectTab: (tab: ActiveTab) => void;
   isOpenMobile: boolean;
   onCloseMobile: () => void;
+  isCollapsed?: boolean;
+  onToggleCollapse?: () => void;
   isSimulated?: boolean;
 }
 
@@ -25,6 +28,8 @@ export default function Sidebar({
   onSelectTab,
   isOpenMobile,
   onCloseMobile,
+  isCollapsed = false,
+  onToggleCollapse,
   isSimulated = true,
 }: SidebarProps) {
   const navItems: NavItem[] = [
@@ -126,28 +131,38 @@ export default function Sidebar({
         <div className="sidebar-backdrop" onClick={onCloseMobile} />
       )}
 
-      <aside className={`wg-sidebar ${isOpenMobile ? 'sidebar--open-mobile' : ''}`}>
-        {/* Brand header */}
-        <div className="sidebar-brand">
-          <div className="sidebar-logo-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 12.55a11 11 0 0 1 14.08 0" />
-              <path d="M1.42 9a16 16 0 0 1 21.16 0" />
-              <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
-              <circle cx="12" cy="20" r="1.2" fill="#00d4ff" />
-            </svg>
+      <aside
+        className={`wg-sidebar ${isCollapsed ? 'wg-sidebar--collapsed' : ''} ${isOpenMobile ? 'sidebar--open-mobile' : ''}`}
+        aria-label="Sidebar Navigation"
+      >
+        {/* Brand header with Official WaveGuard Logo */}
+        <div
+          className="sidebar-brand"
+          onClick={onToggleCollapse}
+          title={isCollapsed ? "Click to expand sidebar" : "Click to collapse sidebar"}
+          style={{ cursor: 'pointer' }}
+        >
+          <div className="sidebar-logo-container" title="WAVEGUARD — WiFi CSI Human Presence Detection">
+            <img
+              src={waveguardShield}
+              alt="Official WAVEGUARD Shield Logo"
+              className="sidebar-shield-logo"
+            />
           </div>
-          <div className="sidebar-brand-text">
-            <div className="sidebar-brand-title">WAVEGUARD</div>
-            <div className="sidebar-brand-sub">CSI OBSERVATORY</div>
-          </div>
+
+          {!isCollapsed && (
+            <div className="sidebar-brand-text">
+              <div className="sidebar-brand-title">WAVEGUARD</div>
+              <div className="sidebar-brand-sub">CSI Observatory</div>
+            </div>
+          )}
         </div>
 
         {/* Status Pill Badge */}
         <div className="sidebar-pill-wrap">
-          <div className="sidebar-sim-badge">
+          <div className="sidebar-sim-badge" title={isSimulated ? 'Operating in Simulated Mode' : 'Hardware Live'}>
             <span className="sim-dot" />
-            <span>{isSimulated ? 'SIMULATED DATA' : 'HARDWARE LIVE'}</span>
+            {!isCollapsed && <span>{isSimulated ? 'Simulated data' : 'Hardware live'}</span>}
           </div>
         </div>
 
@@ -164,10 +179,11 @@ export default function Sidebar({
                   onSelectTab(item.id);
                   onCloseMobile();
                 }}
+                title={isCollapsed ? item.label : undefined}
+                aria-label={item.label}
               >
                 <span className="nav-item-icon">{item.icon}</span>
-                <span className="nav-item-label">{item.label}</span>
-                {isActive && <span className="nav-item-active-indicator" />}
+                {!isCollapsed && <span className="nav-item-label">{item.label}</span>}
               </button>
             );
           })}
@@ -175,13 +191,15 @@ export default function Sidebar({
 
         {/* Sidebar footer */}
         <div className="sidebar-footer">
-          <div className="sidebar-backend-status">
+          <div className="sidebar-backend-status" title="Python Backend API Online (Port 8000)">
             <span className="status-dot-green" />
-            <span className="backend-text">Backend online</span>
+            {!isCollapsed && <span className="backend-text">Backend online</span>}
           </div>
-          <div className="sidebar-build-info">
-            Build 0.9.4 · Lab environment
-          </div>
+          {!isCollapsed && (
+            <div className="sidebar-build-info">
+              Build 0.9.4 · Lab environment
+            </div>
+          )}
         </div>
       </aside>
     </>
