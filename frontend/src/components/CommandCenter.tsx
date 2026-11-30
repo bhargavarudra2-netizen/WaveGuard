@@ -1,8 +1,6 @@
 // ============================================================
 // CommandCenter.tsx — Primary View of WAVEGUARD Observatory
-// ============================================================
-// Designed to fit completely within one viewport on 1920x1080
-// and 1366x768 screens with ZERO unnecessary scrolling.
+// Clean, flat, dark aesthetic with no glow or gradients.
 // ============================================================
 
 import {
@@ -62,17 +60,13 @@ export default function CommandCenter({
   const latest = signalHistory[signalHistory.length - 1];
   const rssiValue = latest?.strength ? `${latest.strength.toFixed(1)} dBm` : '-50.5 dBm';
 
-  // State styling & text
-  let occupancyClass = 'val-amber';
+  // Subtitle text
   let occupancySub = 'No movement detected';
   if (occupancy === 'EMPTY') {
-    occupancyClass = 'val-green';
     occupancySub = 'Room clear · ambient baseline';
   } else if (occupancy === 'OCCUPIED') {
-    occupancyClass = 'val-amber';
     occupancySub = detection.movement ? 'Movement detected · dynamic' : 'No movement detected · static';
   } else {
-    occupancyClass = 'val-yellow';
     occupancySub = 'Confidence assessing…';
   }
 
@@ -92,7 +86,7 @@ export default function CommandCenter({
         </div>
         <div className="tagline-right">
           <div className="privacy-pill">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
             <span>Privacy-preserving sensing active</span>
@@ -105,32 +99,32 @@ export default function CommandCenter({
         {/* Card 1: OCCUPANCY STATE */}
         <div className="command-card">
           <div className="card-top-row">
-            <span className="command-card-label">OCCUPANCY STATE</span>
-            <div className="override-chips" title="Manual Simulation Override">
+            <span className="command-card-label">Occupancy state</span>
+            <div className="override-chips" title="Manual simulation override">
               <button
                 type="button"
-                className={`chip ${occupancy === 'OCCUPIED' ? 'chip--active-amber' : ''}`}
+                className={`chip ${occupancy === 'OCCUPIED' ? 'chip--selected' : ''}`}
                 onClick={() => onForceState('OCCUPIED')}
               >
                 OCC
               </button>
               <button
                 type="button"
-                className={`chip ${occupancy === 'EMPTY' ? 'chip--active-green' : ''}`}
+                className={`chip ${occupancy === 'EMPTY' ? 'chip--selected' : ''}`}
                 onClick={() => onForceState('EMPTY')}
               >
                 EMP
               </button>
               <button
                 type="button"
-                className={`chip ${occupancy === 'UNCERTAIN' ? 'chip--active-yellow' : ''}`}
+                className={`chip ${occupancy === 'UNCERTAIN' ? 'chip--selected' : ''}`}
                 onClick={() => onForceState('UNCERTAIN')}
               >
                 UNC
               </button>
             </div>
           </div>
-          <div className={`command-card-value ${occupancyClass}`}>
+          <div className={`command-card-value ${occupancy === 'OCCUPIED' ? 'val-occupied' : 'val-neutral'}`}>
             {occupancy}
           </div>
           <div className="command-card-sub">{occupancySub}</div>
@@ -138,8 +132,8 @@ export default function CommandCenter({
 
         {/* Card 2: SIGNAL SOURCE */}
         <div className="command-card">
-          <div className="command-card-label">SIGNAL SOURCE</div>
-          <div className="command-card-value val-cyan">
+          <div className="command-card-label">Signal source</div>
+          <div className="command-card-value val-source">
             SIMULATION
           </div>
           <div className="command-card-sub">Deterministic CSI stream</div>
@@ -147,8 +141,8 @@ export default function CommandCenter({
 
         {/* Card 3: RSSI LEVEL */}
         <div className="command-card">
-          <div className="command-card-label">RSSI LEVEL</div>
-          <div className="command-card-value val-cyan">
+          <div className="command-card-label">RSSI level</div>
+          <div className="command-card-value val-rssi">
             {rssiValue}
           </div>
           <div className="command-card-sub">2.4 GHz channel 11</div>
@@ -156,8 +150,8 @@ export default function CommandCenter({
 
         {/* Card 4: ML PREDICTION */}
         <div className="command-card">
-          <div className="command-card-label">ML PREDICTION</div>
-          <div className="command-card-value val-white">
+          <div className="command-card-label">ML prediction</div>
+          <div className="command-card-value val-prediction">
             {mlState}
           </div>
           <div className="command-card-sub">
@@ -170,7 +164,7 @@ export default function CommandCenter({
       <section className="telemetry-waveform-section">
         <div className="telemetry-header">
           <div className="telemetry-title-block">
-            <div className="telemetry-meta">LIVE TELEMETRY</div>
+            <div className="telemetry-meta">Live telemetry</div>
             <h3 className="telemetry-heading">CSI amplitude waveform</h3>
           </div>
           <div className="telemetry-status-right">
@@ -182,29 +176,28 @@ export default function CommandCenter({
         {/* Responsive Recharts Chart filling the remaining viewport */}
         <div className="waveform-chart-wrap">
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={signalHistory} margin={{ top: 12, right: 16, left: -18, bottom: 4 }}>
+            <AreaChart data={signalHistory} margin={{ top: 8, right: 12, left: -22, bottom: 0 }}>
               <defs>
                 <linearGradient id="csiWaveGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#00d4ff" stopOpacity={0.32} />
-                  <stop offset="65%" stopColor="#00d4ff" stopOpacity={0.08} />
-                  <stop offset="100%" stopColor="#00d4ff" stopOpacity={0.0} />
+                  <stop offset="0%" stopColor="#00E5A0" stopOpacity={0.16} />
+                  <stop offset="100%" stopColor="#00E5A0" stopOpacity={0.01} />
                 </linearGradient>
               </defs>
 
-              <CartesianGrid stroke="#0a2034" strokeDasharray="3 3" vertical={false} />
+              <CartesianGrid stroke="#131E27" strokeDasharray="3 3" vertical={false} />
 
               <XAxis
                 dataKey="time"
-                tick={{ fill: '#3d6180', fontSize: 10, fontFamily: 'monospace' }}
+                tick={{ fill: '#607282', fontSize: 11, fontFamily: 'ui-monospace, Consolas, monospace' }}
                 tickLine={false}
-                axisLine={{ stroke: '#0a2034' }}
+                axisLine={{ stroke: '#131E27' }}
                 interval="preserveStartEnd"
               />
 
               <YAxis
                 domain={[0.2, 0.85]}
                 ticks={[0.2, 0.4, 0.6, 0.85]}
-                tick={{ fill: '#3d6180', fontSize: 10, fontFamily: 'monospace' }}
+                tick={{ fill: '#607282', fontSize: 11, fontFamily: 'ui-monospace, Consolas, monospace' }}
                 tickLine={false}
                 axisLine={false}
               />
@@ -214,8 +207,8 @@ export default function CommandCenter({
               <Area
                 type="monotone"
                 dataKey="amplitude"
-                stroke="#00d4ff"
-                strokeWidth={2.4}
+                stroke="#00E5A0"
+                strokeWidth={2}
                 fill="url(#csiWaveGradient)"
                 dot={false}
                 isAnimationActive={false}

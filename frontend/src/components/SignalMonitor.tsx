@@ -39,7 +39,7 @@ function CustomTooltip({
     <div className="chart-tooltip">
       <p className="tooltip-time">{label}</p>
       {payload.map((p) => (
-        <p key={p.name} className="tooltip-row" style={{ color: p.color }}>
+        <p key={p.name} className="tooltip-row" style={{ color: '#E4E7EB' }}>
           <span>{p.name}:</span>
           <span>{p.value.toFixed(2)}</span>
         </p>
@@ -99,30 +99,30 @@ export default function SignalMonitor({ data, isRunning }: SignalMonitorProps) {
             <defs>
               {/* Gradient fill for the area under the waveform */}
               <linearGradient id="csiGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#00d4ff" stopOpacity={0.25} />
-                <stop offset="95%" stopColor="#00d4ff" stopOpacity={0.01} />
+                <stop offset="0%" stopColor="#00E5A0" stopOpacity={0.16} />
+                <stop offset="100%" stopColor="#00E5A0" stopOpacity={0.01} />
               </linearGradient>
             </defs>
 
-            <CartesianGrid stroke="#0d2d44" strokeDasharray="3 3" vertical={false} />
+            <CartesianGrid stroke="#131E27" strokeDasharray="3 3" vertical={false} />
 
             {/* Reference line showing the average */}
             <ReferenceLine
               y={avgAmplitude}
-              stroke="#005566"
+              stroke="#168BFF"
               strokeDasharray="4 4"
-              label={{ value: 'avg', fill: '#3a5a70', fontSize: 10 }}
+              label={{ value: 'avg', fill: '#168BFF', fontSize: 10, fontFamily: 'monospace' }}
             />
 
             <XAxis
               dataKey="time"
-              tick={{ fill: '#3a5a70', fontSize: 10 }}
+              tick={{ fill: '#607282', fontSize: 10, fontFamily: 'monospace' }}
               tickLine={false}
-              axisLine={{ stroke: '#0d2d44' }}
+              axisLine={{ stroke: '#131E27' }}
               interval="preserveStartEnd"
             />
             <YAxis
-              tick={{ fill: '#3a5a70', fontSize: 10 }}
+              tick={{ fill: '#607282', fontSize: 10, fontFamily: 'monospace' }}
               tickLine={false}
               axisLine={false}
               domain={[0, 100]}
@@ -134,7 +134,7 @@ export default function SignalMonitor({ data, isRunning }: SignalMonitorProps) {
               type="monotone"
               dataKey="amplitude"
               name="CSI Amplitude"
-              stroke="#00d4ff"
+              stroke="#00E5A0"
               strokeWidth={1.8}
               fill="url(#csiGradient)"
               dot={false}

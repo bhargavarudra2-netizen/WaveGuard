@@ -1,39 +1,59 @@
 /* ============================================================
-   index.css — Global base styles for WAVEGUARD Observatory
+   index.css — WAVEGUARD Observatory Futuristic Dark Theme
+   Industrial Cyber Network Observatory Aesthetic
    ============================================================ */
 
-/* CSS custom properties (design tokens) */
 :root {
-  /* Backgrounds */
-  --bg-primary:   #04090f;
-  --bg-card:      #07111e;
-  --bg-elevated:  #060f1a;
+  /* Futuristic Dark Observatory Palette */
+  --bg: #050709;
+  --surface: #0B1014;
+  --surface-alt: #070B0E;
+  --sidebar: #050709;
+  --sidebar-border: #141C24;
+  --border: #152028;
+  --border-subtle: #0E161D;
+  --border-highlight: rgba(0, 229, 160, 0.2);
+  --border-glow: rgba(22, 139, 255, 0.15);
+  
+  --text: #E1E7EC;
+  --text-secondary: #94A3B3;
+  --muted: #607282;
+  
+  /* Primary & Accent Colors */
+  --primary: #00E5A0;           /* Neon Green Accent */
+  --on-primary: #04140E;
+  --secondary: #168BFF;         /* Electric Blue Accent */
+  --accent: #00E5A0;
+  --alert: #FF4545;             /* Alert Red */
+  --danger: #FF4545;
+  --success: #00E5A0;
+  --info: #168BFF;
 
-  /* Borders */
-  --border-subtle: #0d2d44;
-  --border-faint:  #0a2030;
+  --nav-active-bg: rgba(0, 229, 160, 0.08);
+  --nav-active-border: #00E5A0;
 
-  /* Accent colors */
-  --cyan:    #00d4ff;
-  --green:   #00d464;
-  --amber:   #ffbe32;
-  --purple:  #a064ff;
-  --blue:    #00b4ff;
-  --red:     #ff5050;
-
-  /* Text */
-  --text-primary:   #c8e6f5;
-  --text-secondary: #5a7f9a;
-  --text-muted:     #3a5a70;
-  --text-dim:       #2a4a60;
+  /* Charts */
+  --chart-line: #00E5A0;
+  --chart-blue: #168BFF;
+  --chart-red: #FF4545;
+  --chart-grid: #131E27;
+  --chart-fill: rgba(0, 229, 160, 0.08);
+  --chart-fill-blue: rgba(22, 139, 255, 0.08);
+  
+  /* Industrial Precision Geometry */
+  --radius: 2px;
+  --radius-sm: 1px;
+  --shadow-panel: 0 2px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  --shadow-glow-green: 0 0 12px rgba(0, 229, 160, 0.18);
+  --shadow-glow-blue: 0 0 12px rgba(22, 139, 255, 0.18);
+  --shadow-glow-red: 0 0 12px rgba(255, 69, 69, 0.18);
 
   /* Typography */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'Courier New', Consolas, 'Liberation Mono', monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, "Liberation Mono", Menlo, monospace;
 }
 
-/* ---- Reset & base ---- */
+/* Reset & Base */
 *,
 *::before,
 *::after {
@@ -41,10 +61,9 @@
 }
 
 html {
-  font-size: 16px;
+  font-size: 14px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
 }
 
 html, body {
@@ -53,14 +72,14 @@ html, body {
   height: 100vh;
   max-height: 100vh;
   overflow: hidden;
-  background: var(--bg-primary);
-  color: var(--text-primary);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.5;
   color-scheme: dark;
 }
 
-/* #root takes full viewport */
+/* Root layout container */
 #root {
   height: 100vh;
   max-height: 100vh;
@@ -69,13 +88,16 @@ html, body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  background: var(--bg);
 }
 
-/* ---- Typography resets ---- */
+/* Headings */
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 p {
@@ -88,32 +110,35 @@ ul, ol {
   list-style: none;
 }
 
-/* ---- Links ---- */
+/* Links */
 a {
-  color: var(--cyan);
+  color: var(--secondary);
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 a:hover {
-  text-decoration: underline;
+  color: var(--primary);
+  text-decoration: none;
 }
 
-/* ---- Buttons: global reset so components style from scratch ---- */
+/* Buttons */
 button {
   font-family: var(--font-sans);
   cursor: pointer;
   outline: none;
+  border-radius: var(--radius);
 }
 button:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 2px;
+  outline: 1px solid var(--primary);
+  outline-offset: 1px;
 }
 
-/* ---- Code ---- */
-code {
+/* Code & Monospace */
+code, kbd, samp, pre {
   font-family: var(--font-mono);
 }
 
-/* ---- Utility: visually hidden (accessibility) ---- */
+/* Accessibility utility */
 .sr-only {
   position: absolute;
   width: 1px;

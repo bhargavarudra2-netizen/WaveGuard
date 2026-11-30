@@ -1,5 +1,6 @@
 /* ============================================================
-   CommandCenter.css — Compact Viewport Layout for Command Center
+   CommandCenter.css — Industrial Cybersecurity Command Center
+   WAVEGUARD Observatory
    ============================================================ */
 
 .command-center-root {
@@ -8,8 +9,9 @@
   height: 100%;
   width: 100%;
   box-sizing: border-box;
-  padding: 16px 24px;
-  overflow: hidden; /* Fits in viewport without parent scrollbar on standard resolutions */
+  padding: 14px 20px;
+  overflow: hidden;
+  background: var(--bg);
 }
 
 /* 1. Tagline Banner */
@@ -17,7 +19,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   flex-shrink: 0;
   gap: 16px;
 }
@@ -29,19 +31,19 @@
 }
 
 .tagline-breadcrumb {
-  font-size: 0.65rem;
+  font-size: 10px;
   font-weight: 700;
-  color: #00d4ff;
-  letter-spacing: 0.14em;
-  font-family: 'Courier New', monospace;
+  color: var(--secondary);
+  letter-spacing: 0.1em;
+  font-family: var(--font-mono);
   text-transform: uppercase;
 }
 
 .tagline-headline {
   margin: 0;
-  font-size: 1.15rem;
-  font-weight: 400;
-  color: #e0effa;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
   letter-spacing: 0.01em;
 }
 
@@ -55,40 +57,46 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: rgba(0, 212, 255, 0.04);
-  border: 1px solid rgba(0, 212, 255, 0.18);
-  border-radius: 4px;
-  padding: 5px 12px;
-  color: #7ba3be;
-  font-size: 0.68rem;
-  letter-spacing: 0.03em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 5px 11px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.privacy-pill svg {
+  color: var(--secondary);
 }
 
 /* 2. Four Information Cards in 1 Row */
 .command-cards-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-bottom: 14px;
+  gap: 12px;
+  margin-bottom: 12px;
   flex-shrink: 0;
 }
 
 .command-card {
-  background: #040e1b;
-  border: 1px solid #0b2238;
-  border-radius: 6px;
-  padding: 13px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 86px;
+  min-height: 82px;
   box-sizing: border-box;
+  box-shadow: var(--shadow-panel);
+  position: relative;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .command-card:hover {
-  border-color: #123759;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  border-color: rgba(22, 139, 255, 0.25);
 }
 
 .card-top-row {
@@ -99,98 +107,109 @@
 }
 
 .command-card-label {
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: #4b7394;
-  letter-spacing: 0.1em;
-  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  font-family: var(--font-sans);
 }
 
 .override-chips {
   display: flex;
-  gap: 3px;
+  gap: 4px;
 }
 
 .chip {
-  padding: 1px 5px;
-  font-size: 0.55rem;
-  font-weight: 700;
-  border-radius: 3px;
-  border: 1px solid #0d2a45;
-  background: #061626;
-  color: #456c8a;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--muted);
   cursor: pointer;
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
   transition: all 0.15s ease;
 }
 
 .chip:hover {
-  border-color: #00d4ff;
-  color: #00d4ff;
+  border-color: rgba(0, 229, 160, 0.4);
+  color: var(--text);
 }
 
-.chip--active-amber {
-  background: rgba(255, 159, 67, 0.15) !important;
-  border-color: #ff9f43 !important;
-  color: #ff9f43 !important;
-}
-
-.chip--active-green {
-  background: rgba(0, 212, 100, 0.15) !important;
-  border-color: #00d464 !important;
-  color: #00d464 !important;
-}
-
-.chip--active-yellow {
-  background: rgba(255, 190, 50, 0.15) !important;
-  border-color: #ffbe32 !important;
-  color: #ffbe32 !important;
+.chip--selected {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: var(--on-primary) !important;
+  font-weight: 700;
+  box-shadow: 0 0 8px rgba(0, 229, 160, 0.35);
 }
 
 .command-card-value {
-  font-size: 1.45rem;
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  font-family: 'Courier New', monospace;
-  margin: 3px 0 2px 0;
-  line-height: 1.2;
+  letter-spacing: 0.02em;
+  font-family: var(--font-mono);
+  margin: 2px 0 2px 0;
+  line-height: 1.25;
 }
 
-.val-amber  { color: #ff9f43; text-shadow: 0 0 14px rgba(255, 159, 67, 0.35); }
-.val-green  { color: #00d464; text-shadow: 0 0 14px rgba(0, 212, 100, 0.35); }
-.val-yellow { color: #ffbe32; text-shadow: 0 0 14px rgba(255, 190, 50, 0.35); }
-.val-cyan   { color: #00d4ff; text-shadow: 0 0 14px rgba(0, 212, 255, 0.35); }
-.val-white  { color: #eaf4fb; }
+/* Card Value Color Accents */
+.val-occupied {
+  color: var(--primary);
+  text-shadow: 0 0 10px rgba(0, 229, 160, 0.35);
+}
+
+.val-source {
+  color: var(--secondary);
+  text-shadow: 0 0 10px rgba(22, 139, 255, 0.35);
+}
+
+.val-rssi {
+  color: var(--text);
+}
+
+.val-prediction {
+  color: var(--primary);
+  text-shadow: 0 0 8px rgba(0, 229, 160, 0.3);
+}
+
+.val-neutral {
+  color: var(--text);
+}
 
 .command-card-sub {
-  font-size: 0.68rem;
-  color: #557b99;
+  font-size: 11px;
+  color: var(--muted);
   letter-spacing: 0.02em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-family: var(--font-mono);
 }
 
 /* 3. Waveform Section (Primary Visual Element) */
 .telemetry-waveform-section {
   flex: 1;
-  background: #040e1b;
-  border: 1px solid #0b2238;
-  border-radius: 6px;
-  padding: 16px 20px 10px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px 6px 14px;
   display: flex;
   flex-direction: column;
-  min-height: 220px;
+  min-height: 200px;
   box-sizing: border-box;
   overflow: hidden;
+  box-shadow: var(--shadow-panel);
 }
 
 .telemetry-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   flex-shrink: 0;
 }
 
@@ -201,90 +220,91 @@
 }
 
 .telemetry-meta {
-  font-size: 0.6rem;
+  font-size: 10px;
   font-weight: 700;
-  color: #4b7394;
-  letter-spacing: 0.12em;
-  font-family: 'Courier New', monospace;
+  color: var(--secondary);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  font-family: var(--font-mono);
 }
 
 .telemetry-heading {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 15px;
   font-weight: 600;
-  color: #eaf4fb;
-  letter-spacing: 0.02em;
+  color: var(--text);
+  letter-spacing: 0.01em;
 }
 
 .telemetry-status-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  background: rgba(0, 229, 160, 0.06);
+  border: 1px solid rgba(0, 229, 160, 0.25);
+  padding: 3px 8px;
+  border-radius: var(--radius);
 }
 
 .streaming-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
 }
 
 .dot--live {
-  background: #00d4ff;
-  box-shadow: 0 0 8px #00d4ff;
-  animation: pulse-stream 1.6s infinite ease-in-out;
+  background: var(--primary);
+  box-shadow: 0 0 6px var(--primary);
 }
 
 .dot--paused {
-  background: #ff5050;
-  box-shadow: 0 0 6px #ff5050;
-}
-
-@keyframes pulse-stream {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.35; transform: scale(0.85); }
+  background: var(--alert);
+  box-shadow: 0 0 6px var(--alert);
 }
 
 .streaming-text {
-  font-size: 0.72rem;
+  font-size: 11px;
   font-weight: 600;
-  color: #00d4ff;
-  letter-spacing: 0.05em;
-  font-family: 'Courier New', monospace;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
 }
 
 .waveform-chart-wrap {
   flex: 1;
   width: 100%;
-  min-height: 180px;
+  min-height: 160px;
 }
 
 /* Tooltip */
 .telemetry-tooltip {
-  background: #030a14;
-  border: 1px solid #0f3554;
-  border-radius: 4px;
-  padding: 6px 10px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-  font-size: 0.7rem;
+  background: var(--surface);
+  border: 1px solid rgba(0, 229, 160, 0.3);
+  border-radius: var(--radius);
+  padding: 7px 11px;
+  font-size: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
 }
 
 .tooltip-time-text {
-  color: #557b99;
-  font-family: 'Courier New', monospace;
-  margin-bottom: 2px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-bottom: 3px;
 }
 
 .tooltip-val-row {
   display: flex;
   gap: 8px;
-  color: #c8e6f5;
+  color: var(--text);
   font-weight: 600;
 }
 
 .tooltip-val {
-  color: #00d4ff;
-  font-family: 'Courier New', monospace;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-weight: 700;
 }
 
 /* ============================================================
@@ -294,31 +314,31 @@
 /* Laptop (≤ 1366px × 768px) */
 @media (max-width: 1366px), (max-height: 800px) {
   .command-center-root {
-    padding: 10px 18px;
+    padding: 10px 16px;
   }
   .observatory-tagline-bar {
     margin-bottom: 8px;
   }
   .tagline-headline {
-    font-size: 0.95rem;
+    font-size: 16px;
   }
   .command-cards-grid {
     gap: 10px;
     margin-bottom: 10px;
   }
   .command-card {
-    padding: 9px 13px;
-    min-height: 74px;
+    padding: 8px 10px;
+    min-height: 72px;
   }
   .command-card-value {
-    font-size: 1.22rem;
+    font-size: 16px;
     margin: 2px 0;
   }
   .telemetry-waveform-section {
-    padding: 10px 14px 6px 14px;
+    padding: 10px 12px 4px 12px;
   }
   .telemetry-heading {
-    font-size: 0.92rem;
+    font-size: 14px;
   }
 }
 
@@ -333,7 +353,7 @@
 @media (max-width: 640px) {
   .command-center-root {
     overflow-y: auto;
-    padding: 12px;
+    padding: 10px;
   }
   .command-cards-grid {
     grid-template-columns: 1fr;
@@ -343,6 +363,6 @@
     align-items: flex-start;
   }
   .waveform-chart-wrap {
-    min-height: 220px;
+    min-height: 200px;
   }
 }

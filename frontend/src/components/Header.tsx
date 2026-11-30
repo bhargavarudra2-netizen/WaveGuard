@@ -10,7 +10,8 @@ interface HeaderProps {
   activeTab: ActiveTab;
   isRunning: boolean;
   onToggleSimulation: () => void;
-  onOpenMobileSidebar: () => void;
+  onToggleSidebar: () => void;
+  isSidebarCollapsed?: boolean;
 }
 
 const TAB_TITLES: Record<ActiveTab, { category: string; subtitle: string }> = {
@@ -52,7 +53,8 @@ export default function Header({
   activeTab,
   isRunning,
   onToggleSimulation,
-  onOpenMobileSidebar,
+  onToggleSidebar,
+  isSidebarCollapsed = false,
 }: HeaderProps) {
   const [now, setNow] = useState(new Date());
 
@@ -72,31 +74,46 @@ export default function Header({
 
   return (
     <header className="topbar-root">
-      {/* Mobile Hamburger toggle */}
-      <button
-        type="button"
-        className="mobile-menu-btn"
-        onClick={onOpenMobileSidebar}
-        aria-label="Open Navigation Menu"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" strokeWidth="2" strokeLinecap="round">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
-      </button>
+      {/* Top Left: Hamburger menu + Title */}
+      <div className="topbar-left">
+        <button
+          type="button"
+          className="hamburger-btn"
+          onClick={onToggleSidebar}
+          aria-label={isSidebarCollapsed ? "Expand navigation sidebar" : "Collapse navigation sidebar"}
+          aria-expanded={!isSidebarCollapsed}
+          title={isSidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+        >
+          <svg
+            className="hamburger-icon"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
 
-      {/* Header title block */}
-      <div className="topbar-title-block">
-        <div className="topbar-category">{tabInfo.category}</div>
-        <div className="topbar-subtitle">{tabInfo.subtitle}</div>
+        {/* Header title block */}
+        <div className="topbar-title-block">
+          <div className="topbar-category">{tabInfo.category}</div>
+          <div className="topbar-subtitle">{tabInfo.subtitle}</div>
+        </div>
       </div>
 
       {/* Header controls & clock right */}
       <div className="topbar-right">
         <div className="topbar-badge topbar-badge--online">
-          <span className="dot-green-pulse" />
-          <span>ONLINE</span>
+          <span className="dot-green" />
+          <span>Online</span>
         </div>
 
         <div className="topbar-clock">
@@ -109,7 +126,7 @@ export default function Header({
           onClick={onToggleSimulation}
           title={isRunning ? 'Pause simulation stream' : 'Resume simulation stream'}
         >
-          {isRunning ? '⏸ Pause' : '▶ Resume'}
+          {isRunning ? 'Pause' : 'Resume'}
         </button>
       </div>
     </header>

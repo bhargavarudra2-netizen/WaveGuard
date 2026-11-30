@@ -1,9 +1,26 @@
-/* SignalMonitor.css */
+/* ============================================================
+   SignalMonitor.css — WiFi CSI Waveform Chart
+   Futuristic Industrial Cybersecurity Theme
+   ============================================================ */
 
 .signal-card {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-panel);
+}
+
+.signal-card .card-header .card-label {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .signal-header-right {
@@ -13,35 +30,32 @@
 }
 
 .sim-label {
-  font-size: 0.62rem;
-  color: #ffbe32;
+  font-size: 10px;
+  color: var(--secondary);
   letter-spacing: 0.05em;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  border: 1px solid rgba(255, 190, 50, 0.25);
-  padding: 2px 7px;
-  border-radius: 3px;
-  background: rgba(255, 190, 50, 0.06);
+  border: 1px solid rgba(22, 139, 255, 0.3);
+  padding: 3px 8px;
+  border-radius: var(--radius);
+  background: rgba(22, 139, 255, 0.06);
+  font-family: var(--font-mono);
 }
 
 .live-badge {
-  font-size: 0.65rem;
-  color: #ff4444;
+  font-size: 10px;
+  color: var(--primary);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  animation: blink 1.2s ease-in-out infinite;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+  letter-spacing: 0.06em;
+  font-family: var(--font-mono);
+  text-shadow: 0 0 6px rgba(0, 229, 160, 0.4);
 }
 
 /* Stats row */
 .signal-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  gap: 10px;
 }
 
 .stat-item {
@@ -50,24 +64,28 @@
   align-items: center;
   gap: 3px;
   padding: 10px 8px;
-  background: #060f1a;
-  border: 1px solid #0d2d44;
-  border-radius: 6px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
 }
 
 .stat-label {
-  font-size: 0.6rem;
-  color: #3a5a70;
+  font-size: 10px;
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   text-align: center;
+  font-family: var(--font-sans);
+  font-weight: 600;
 }
 
 .stat-value {
   font-size: 1rem;
   font-weight: 700;
-  color: #00d4ff;
-  font-family: 'Courier New', monospace;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
 }
 
 /* Chart area */
@@ -78,33 +96,41 @@
 
 /* Custom tooltip */
 .chart-tooltip {
-  background: #05101e;
-  border: 1px solid #0d2d44;
-  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid rgba(0, 229, 160, 0.3);
+  border-radius: var(--radius);
   padding: 8px 12px;
-  font-size: 0.72rem;
+  font-size: 11px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
 }
+
 .tooltip-time {
-  color: #5a7f9a;
+  color: var(--secondary);
   margin: 0 0 4px;
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-mono);
+  font-size: 10px;
 }
+
 .tooltip-row {
   margin: 2px 0;
   display: flex;
   gap: 10px;
   justify-content: space-between;
+  font-family: var(--font-mono);
   font-weight: 600;
 }
 
 /* Disclaimer */
 .signal-disclaimer {
-  font-size: 0.65rem;
-  color: #3a5a70;
+  font-size: 11px;
+  color: var(--muted);
   line-height: 1.4;
-  border-top: 1px solid #0d2d44;
+  border-top: 1px solid var(--border-subtle);
   padding-top: 10px;
   margin: 0;
+  font-family: var(--font-mono);
 }
 
 /* Responsive */
