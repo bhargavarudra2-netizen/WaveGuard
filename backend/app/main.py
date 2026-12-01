@@ -8,8 +8,30 @@ from .core.state import ApplicationState
 from .services.storage import StorageService
 from .services.event_service import EventService
 from .services.data_manager import DataManager
+from .simulation.source import CsiSimulatorSource
+from .sources.hms_serial_source import HmsSerialSource
+from .sources.hms_replay_source import HmsReplaySource
 from .api import api_router, ws_router
 from .api.websocket import manager as ws_manager
+
+
+def _build_initial_source():
+    mode = settings.DEFAULT_DATA_SOURCE
+    if mode == "hardware":
+        return HmsSerialSource(
+            port=settings.SERIAL_PORT,
+            baudrate=settings.SERIAL_BAUDRATE,
+            timeout=settings.SERIAL_TIMEOUT,
+        )
+    if mode == "replay" and settings.REPLAY_FILE:
+        try:
+            return HmsReplaySource(
+                file_path=settings.REPLAY_FILE,
+                speed=settings.REPLAY_SPEED,
+            )
+        except Exception:
+            pass
+    return CsiSimulatorSource()
 
 
 @asynccontextmanager
@@ -18,10 +40,12 @@ async def lifespan(app: FastAPI):
     app_state = ApplicationState()
     storage = StorageService(settings.DATABASE_PATH)
     event_service = EventService(storage)
+    initial_source = _build_initial_source()
     data_manager = DataManager(
         app_state=app_state,
         storage=storage,
-        event_service=event_service
+        event_service=event_service,
+        source=initial_source,
     )
 
     # Attach to app state for dependency injection
@@ -57,7 +81,7 @@ async def lifespan(app: FastAPI):
 
     data_manager.set_broadcast_callback(on_broadcast)
 
-    # Automatically start data manager in simulation mode
+    # Automatically start data manager with configured source
     await data_manager.start()
 
     yield
@@ -70,7 +94,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=settings.PROJECT_NAME,
         version=settings.VERSION,
-        description="WaveGuard CSI-based privacy-preserving human presence and motion detection backend.",
+        description="WaveGuard CSI & ESP32-S3 HMS privacy-preserving motion and presence sensing backend.",
         lifespan=lifespan
     )
 

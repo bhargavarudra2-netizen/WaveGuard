@@ -1,108 +1,128 @@
 // ============================================================
-// DetectionPanel.tsx — Human Presence & Movement Detection
-// ============================================================
-// All detection values are SIMULATED. No actual human
-// detection algorithm is running in this demo.
+// DetectionPanel.tsx — Motion & Firmware Diagnostics Panel
 // ============================================================
 
-import type { DetectionPayload } from '../types/dashboard';
+import type { DetectionPayload, SystemInfo } from '../types/dashboard';
 import './DetectionPanel.css';
 
 interface DetectionPanelProps {
   detection: DetectionPayload;
+  system: SystemInfo;
 }
 
-export default function DetectionPanel({ detection }: DetectionPanelProps) {
-  const { presence, movement, confidence } = detection;
-  const pct = Math.round(confidence * 100);
+export default function DetectionPanel({ detection, system }: DetectionPanelProps) {
+  const { motion_state, presence_state, details, data_source } = detection;
+  const hms = system.latestHms;
+  const isStale = system.data_stale || details?.reason === 'stale_data_timeout';
+  const effectiveMotion = isStale ? 'UNKNOWN' : motion_state;
+  const effectivePresence = isStale ? 'UNKNOWN' : presence_state;
 
-  // Determine overall detection status text
+  const badgeText =
+    data_source === 'hardware'
+      ? 'HARDWARE / LIVE'
+      : data_source === 'replay'
+      ? 'REPLAY'
+      : 'SIMULATED';
+
   let statusText: string;
   let statusClass: string;
-  if (presence && movement) {
-    statusText = 'ACTIVE — Human with movement';
+
+  if (isStale) {
+    statusText = 'TIMEOUT — Stream silent (>3.0s). Safe state: UNKNOWN';
+    statusClass = 'det-status--clear';
+  } else if (effectiveMotion === 'ACTIVE') {
+    statusText = 'MOTION ACTIVE — Dynamic channel perturbation detected';
     statusClass = 'det-status--active';
-  } else if (presence) {
-    statusText = 'STATIC — Human present, no movement';
-    statusClass = 'det-status--static';
+  } else if (effectiveMotion === 'INACTIVE') {
+    statusText = 'MOTION INACTIVE — No active motion detected';
+    statusClass = 'det-status--clear';
   } else {
-    statusText = 'CLEAR — No human detected';
+    statusText = 'MOTION UNKNOWN — Waiting for telemetry';
     statusClass = 'det-status--clear';
   }
 
   return (
     <div className="wg-card detection-card">
-      {/* Header */}
       <div className="card-header">
-        <span className="card-label">HUMAN PRESENCE DETECTION</span>
-        <span className="det-mode-badge">SIMULATED</span>
+        <span className="card-label">MOTION &amp; PRESENCE TELEMETRY</span>
+        <span className={`det-mode-badge ${data_source === 'hardware' ? 'det-mode-badge--live' : ''}`}>
+          {badgeText}
+        </span>
       </div>
 
-      {/* Detection grid: 4 key metrics */}
       <div className="detection-grid">
-
-        {/* Human Presence */}
-        <div className={`det-metric ${presence ? 'det-metric--yes' : 'det-metric--no'}`}>
-          <div className="det-metric-icon">
-            {presence ? '👤' : '○'}
-          </div>
-          <div className="det-metric-label">Human Presence</div>
-          <div className="det-metric-value">
-            {presence ? 'YES' : 'NO'}
-          </div>
+        <div
+          className={`det-metric ${
+            effectiveMotion === 'ACTIVE' ? 'det-metric--movement' : 'det-metric--still'
+          }`}
+        >
+          <div className="det-metric-icon">{effectiveMotion === 'ACTIVE' ? '〜' : effectiveMotion === 'INACTIVE' ? '—' : '?'}</div>
+          <div className="det-metric-label">Motion Status</div>
+          <div className="det-metric-value">{effectiveMotion}</div>
         </div>
 
-        {/* Movement */}
-        <div className={`det-metric ${movement ? 'det-metric--movement' : 'det-metric--still'}`}>
-          <div className="det-metric-icon">
-            {movement ? '〜' : '—'}
-          </div>
-          <div className="det-metric-label">Movement</div>
-          <div className="det-metric-value">
-            {movement ? 'DETECTED' : 'NOT DETECTED'}
-          </div>
+        <div
+          className={`det-metric ${
+            effectivePresence === 'PRESENT'
+              ? 'det-metric--yes'
+              : effectivePresence === 'ABSENT'
+              ? 'det-metric--no'
+              : 'det-metric--still'
+          }`}
+        >
+          <div className="det-metric-icon">{effectivePresence === 'PRESENT' ? '👤' : effectivePresence === 'ABSENT' ? '○' : '?'}</div>
+          <div className="det-metric-label">Presence Status</div>
+          <div className="det-metric-value">{effectivePresence}</div>
         </div>
 
-        {/* Confidence */}
         <div className="det-metric det-metric--confidence">
-          <div className="det-metric-icon">◎</div>
-          <div className="det-metric-label">Confidence</div>
-          <div className="det-metric-value det-confidence-value">{pct}%</div>
+          <div className="det-metric-icon">Δ</div>
+          <div className="det-metric-label">{hms ? 'Jitter Value' : 'Smoothed Var'}</div>
+          <div className="det-metric-value">
+            {hms ? hms.jitter_value.toFixed(4) : detection.variance !== null ? detection.variance.toFixed(3) : '--'}
+          </div>
         </div>
 
-        {/* Signal value */}
         <div className="det-metric det-metric--signal">
-          <div className="det-metric-icon">▲</div>
-          <div className="det-metric-label">Signal Value</div>
-          <div className="det-metric-value">{detection.signal.toFixed(1)}</div>
+          <div className="det-metric-icon">≈</div>
+          <div className="det-metric-label">{hms ? 'Smooth Scaled' : 'Signal RSSI'}</div>
+          <div className="det-metric-value">
+            {hms ? hms.smooth_scaled.toLocaleString() : detection.signal !== null ? `${detection.signal} dBm` : '--'}
+          </div>
         </div>
       </div>
 
-      {/* Confidence ring / bar */}
-      <div className="det-confidence-bar-wrap">
-        <div className="det-confidence-label-row">
-          <span>Detection Confidence</span>
-          <span className="det-confidence-pct">{pct}%</span>
+      {hms && (
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
+          gap: '8px',
+          marginTop: '10px',
+          padding: '8px',
+          background: '#0B1014',
+          border: '1px solid var(--border)',
+          fontSize: '11px',
+          fontFamily: 'var(--font-mono)',
+        }}>
+          <div>Wander: {hms.wander_value.toFixed(4)}</div>
+          <div>Enter: {hms.enter_level_scaled.toLocaleString()}</div>
+          <div>Exit: {hms.exit_level_scaled.toLocaleString()}</div>
+          <div>Init: {hms.init_stage_name}</div>
+          <div>Train: {hms.train_status_name} ({hms.train_sample_count})</div>
+          <div>Valid: {hms.train_thresholds_valid ? 'TRUE' : 'FALSE'}</div>
         </div>
-        <div className="det-confidence-track">
-          <div
-            className="det-confidence-fill"
-            style={{ width: `${pct}%` }}
-          />
-        </div>
-      </div>
+      )}
 
-      {/* Status line */}
-      <div className={`det-status-line ${statusClass}`}>
+      <div className={`det-status-line ${statusClass}`} style={{ marginTop: '12px' }}>
         <span className="det-status-dot" />
         <span>{statusText}</span>
       </div>
 
-      {/* Disclaimer */}
-      <p className="det-disclaimer">
-        ⚠ All detection results are simulated. No machine learning or actual WiFi CSI
-        processing is active in this demo.
-      </p>
+      {details?.reason && (
+        <div style={{ marginTop: '8px', fontSize: '11px', color: '#607282', fontFamily: 'monospace' }}>
+          Reason: {details.reason}
+        </div>
+      )}
     </div>
   );
 }

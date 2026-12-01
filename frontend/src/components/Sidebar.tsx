@@ -1,9 +1,9 @@
 // ============================================================
 // Sidebar.tsx — Left navigation sidebar for WAVEGUARD Observatory
-// Features Official WAVEGUARD Logo & Collapsible Rails
 // ============================================================
 
 import type { ActiveTab } from '../types/dashboard';
+import type { DataSourceType } from '../types/api';
 import waveguardShield from '../assets/waveguard-shield.png';
 import './Sidebar.css';
 
@@ -14,7 +14,9 @@ interface SidebarProps {
   onCloseMobile: () => void;
   isCollapsed?: boolean;
   onToggleCollapse?: () => void;
-  isSimulated?: boolean;
+  dataSource: DataSourceType;
+  isOnline?: boolean;
+  dataStale?: boolean;
 }
 
 interface NavItem {
@@ -30,7 +32,9 @@ export default function Sidebar({
   onCloseMobile,
   isCollapsed = false,
   onToggleCollapse,
-  isSimulated = true,
+  dataSource,
+  isOnline = true,
+  dataStale = false,
 }: SidebarProps) {
   const navItems: NavItem[] = [
     {
@@ -124,30 +128,29 @@ export default function Sidebar({
     },
   ];
 
+  const sourceLabel =
+    dataSource === 'hardware'
+      ? 'HARDWARE / LIVE'
+      : dataSource === 'replay'
+      ? 'REPLAY (HMS)'
+      : 'SIMULATED';
+
   return (
     <>
-      {/* Mobile backdrop */}
-      {isOpenMobile && (
-        <div className="sidebar-backdrop" onClick={onCloseMobile} />
-      )}
+      {isOpenMobile && <div className="sidebar-backdrop" onClick={onCloseMobile} />}
 
       <aside
         className={`wg-sidebar ${isCollapsed ? 'wg-sidebar--collapsed' : ''} ${isOpenMobile ? 'sidebar--open-mobile' : ''}`}
         aria-label="Sidebar Navigation"
       >
-        {/* Brand header with Official WaveGuard Logo */}
         <div
           className="sidebar-brand"
           onClick={onToggleCollapse}
-          title={isCollapsed ? "Click to expand sidebar" : "Click to collapse sidebar"}
+          title={isCollapsed ? 'Click to expand sidebar' : 'Click to collapse sidebar'}
           style={{ cursor: 'pointer' }}
         >
-          <div className="sidebar-logo-container" title="WAVEGUARD — WiFi CSI Human Presence Detection">
-            <img
-              src={waveguardShield}
-              alt="Official WAVEGUARD Shield Logo"
-              className="sidebar-shield-logo"
-            />
+          <div className="sidebar-logo-container" title="WAVEGUARD — WiFi CSI & HMS Observatory">
+            <img src={waveguardShield} alt="Official WAVEGUARD Shield Logo" className="sidebar-shield-logo" />
           </div>
 
           {!isCollapsed && (
@@ -158,15 +161,16 @@ export default function Sidebar({
           )}
         </div>
 
-        {/* Status Pill Badge */}
         <div className="sidebar-pill-wrap">
-          <div className="sidebar-sim-badge" title={isSimulated ? 'Operating in Simulated Mode' : 'Hardware Live'}>
-            <span className="sim-dot" />
-            {!isCollapsed && <span>{isSimulated ? 'Simulated data' : 'Hardware live'}</span>}
+          <div className="sidebar-sim-badge" title={`Active Source: ${sourceLabel}`}>
+            <span
+              className="sim-dot"
+              style={{ background: dataSource === 'hardware' ? '#00E5A0' : '#168BFF' }}
+            />
+            {!isCollapsed && <span>{sourceLabel}</span>}
           </div>
         </div>
 
-        {/* Navigation items list */}
         <nav className="sidebar-nav" aria-label="Observatory Navigation">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
@@ -189,17 +193,28 @@ export default function Sidebar({
           })}
         </nav>
 
-        {/* Sidebar footer */}
         <div className="sidebar-footer">
-          <div className="sidebar-backend-status" title="Python Backend API Online (Port 8000)">
-            <span className="status-dot-green" />
-            {!isCollapsed && <span className="backend-text">Backend online</span>}
+          <div
+            className="sidebar-backend-status"
+            title={dataStale ? 'Watchdog: Stream Stale' : isOnline ? 'Backend Online (Port 8000)' : 'Backend Disconnected'}
+          >
+            <span
+              style={{
+                width: '8px',
+                height: '8px',
+                borderRadius: '50%',
+                backgroundColor: dataStale ? '#FF9800' : isOnline ? '#00E5A0' : '#FF4545',
+                display: 'inline-block',
+                marginRight: '6px',
+              }}
+            />
+            {!isCollapsed && (
+              <span className="backend-text">
+                {dataStale ? 'Stream Stale' : isOnline ? 'Backend online' : 'Offline'}
+              </span>
+            )}
           </div>
-          {!isCollapsed && (
-            <div className="sidebar-build-info">
-              Build 0.9.4 · Lab environment
-            </div>
-          )}
+          {!isCollapsed && <div className="sidebar-build-info">HMS + CSI Integration</div>}
         </div>
       </aside>
     </>

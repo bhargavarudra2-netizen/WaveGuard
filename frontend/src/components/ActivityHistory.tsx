@@ -1,5 +1,5 @@
 // ============================================================
-// ActivityHistory.tsx — Event log for state changes
+// ActivityHistory.tsx — Compact Event Log Card
 // ============================================================
 
 import type { ActivityEntry } from '../types/dashboard';
@@ -9,25 +9,36 @@ interface ActivityHistoryProps {
   entries: ActivityEntry[];
 }
 
-/** Map a status to a colored indicator class */
 function getEntryClass(status: ActivityEntry['status']): string {
   const map: Record<ActivityEntry['status'], string> = {
-    OCCUPIED: 'entry--occupied',
-    EMPTY: 'entry--empty',
-    UNCERTAIN: 'entry--uncertain',
-    MOVEMENT: 'entry--movement',
-    INFO: 'entry--info',
+    occupied: 'entry--occupied',
+    empty: 'entry--empty',
+    uncertain: 'entry--uncertain',
+    active: 'entry--movement',
+    inactive: 'entry--info',
+    stale: 'entry--uncertain',
+    recovered: 'entry--info',
+    disconnected: 'entry--uncertain',
+    replay_started: 'entry--info',
+    replay_stopped: 'entry--info',
+    info: 'entry--info',
   };
   return map[status] ?? 'entry--info';
 }
 
 function getEntryIcon(status: ActivityEntry['status']): string {
   const icons: Record<ActivityEntry['status'], string> = {
-    OCCUPIED: '👤',
-    EMPTY: '○',
-    UNCERTAIN: '?',
-    MOVEMENT: '〜',
-    INFO: 'ℹ',
+    occupied: '👤',
+    empty: '○',
+    uncertain: '?',
+    active: '〜',
+    inactive: '—',
+    stale: '⚠️',
+    recovered: '✓',
+    disconnected: '✕',
+    replay_started: '▶',
+    replay_stopped: '■',
+    info: 'ℹ',
   };
   return icons[status] ?? 'ℹ';
 }
@@ -35,22 +46,17 @@ function getEntryIcon(status: ActivityEntry['status']): string {
 export default function ActivityHistory({ entries }: ActivityHistoryProps) {
   return (
     <div className="wg-card activity-card">
-      {/* Header */}
       <div className="card-header">
         <span className="card-label">ACTIVITY HISTORY</span>
         <span className="activity-count">{entries.length} events</span>
       </div>
 
-      {/* Log list */}
       <div className="activity-list" role="log" aria-live="polite" aria-label="Activity log">
         {entries.length === 0 ? (
           <div className="activity-empty">No activity recorded yet.</div>
         ) : (
           entries.map((entry) => (
-            <div
-              key={entry.id}
-              className={`activity-entry ${getEntryClass(entry.status)}`}
-            >
+            <div key={entry.id} className={`activity-entry ${getEntryClass(entry.status)}`}>
               <span className="entry-icon" aria-hidden="true">
                 {getEntryIcon(entry.status)}
               </span>
@@ -60,9 +66,8 @@ export default function ActivityHistory({ entries }: ActivityHistoryProps) {
         )}
       </div>
 
-      {/* Footer note */}
       <p className="activity-note">
-        Auto-recorded when simulation state changes. Newest events appear at the top.
+        Auto-recorded on motion, device, replay, and watchdog events. Newest events appear first.
       </p>
     </div>
   );

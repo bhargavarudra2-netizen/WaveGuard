@@ -72,12 +72,13 @@ Represents dynamic kinetic movement within the space:
     "seconds_since_last_packet": 0.12
   }
   ```
-  - `device_connection_status`: `"simulated"` | `"connected"` | `"disconnected"` | `"stale"`
-  - `data_source`: `"simulated"` | `"hardware"`
+  - `device_connection_status`: `"simulated"` | `"replay"` | `"connecting"` | `"connected"` | `"disconnected"` | `"stale"`
+  - `data_source`: `"simulated"` | `"hardware"` | `"replay"`
   - `detection_engine_status`: `"active"` | `"stopped"`
   - `data_stale`: `boolean` — `true` if no packet has arrived for $> 3.0$ seconds.
   - `last_packet_received_at`: `string | null` — ISO 8601 timestamp of last received packet arrival.
   - `seconds_since_last_packet`: `number | null` — Elapsed seconds measured via monotonic clock.
+  - Optional HMS / Replay metadata: `source_mode`, `serial_port`, `baudrate`, `replay_file`, `replay_speed`, `replay_state`, `replay_index`, `replay_total`, `last_error`.
 
 ---
 
@@ -165,6 +166,32 @@ Represents dynamic kinetic movement within the space:
       "smoothed_variance": 2.415,
       "motion_threshold": 6.0,
       "occupancy_threshold": 1.8
+    }
+  }
+  ```
+- **HMS Hardware / Replay Response (`200 OK`)** (When ESP32-S3 HMS stream or replay is active and presence thresholds are uncalibrated):
+  ```json
+  {
+    "occupancy": "uncertain",
+    "motion": "active",
+    "motion_state": "ACTIVE",
+    "presence_state": "UNKNOWN",
+    "confidence": null,
+    "timestamp": "2026-12-01T14:50:12.100000",
+    "is_simulated": false,
+    "data_source": "hardware",
+    "details": {
+      "reason": "presence_training_thresholds_invalid",
+      "firmware_state_name": "ACTIVE",
+      "init_stage_name": "STABLE",
+      "jitter_value": 0.050157,
+      "wander_value": 0.0,
+      "smooth_scaled": 2970670,
+      "enter_level_scaled": 2610351,
+      "exit_level_scaled": 2202399,
+      "train_thresholds_valid": false,
+      "train_status_name": "NONE",
+      "train_sample_count": 0
     }
   }
   ```
@@ -283,6 +310,8 @@ Represents dynamic kinetic movement within the space:
     - `"device_disconnected"`
     - `"data_stream_stale"` (Emitted once when watchdog threshold triggers)
     - `"data_stream_recovered"` (Emitted once when new packets resume after an outage)
+    - `"replay_started"`
+    - `"replay_stopped"`
 
 ---
 
@@ -317,6 +346,79 @@ Represents dynamic kinetic movement within the space:
     "data_source": "simulated",
     "mac_address": "1A:2B:3C:4D:5E:6F",
     "channel": 6
+  }
+  ```
+
+---
+
+### 3.12 Switch Data Source (`simulated` | `hardware` | `replay`)
+- **Method / Endpoint**: `POST /api/v1/system/source`
+- **Description**: Atomically stops the current acquisition loop and switches between synthetic CSI simulation, live ESP32-S3 HMS serial telemetry, or saved HMS log file replay.
+- **Request Body (`application/json`)**:
+  ```json
+  {
+    "source": "replay",
+    "serial_port": "COM9",
+    "baudrate": 921600,
+    "replay_file": "esp-csi/examples/esp-radar/wifi_sensing_demo/waveguard_test.txt",
+    "replay_speed": 1.0,
+    "replay_loop": false,
+    "auto_start": true
+  }
+  ```
+- **Success Response (`200 OK`)**:
+  ```json
+  {
+    "status": "success",
+    "message": "Loaded 873 HMS samples from 'esp-csi/examples/esp-radar/wifi_sensing_demo/waveguard_test.txt'.",
+    "data_source": "replay",
+    "device_connection_status": "replay",
+    "engine_running": true,
+    "last_error": null
+  }
+  ```
+- **Error Responses**:
+  - `400 Bad Request`: Missing COM port (`WAVEGUARD_SERIAL_PORT` unset), missing/empty replay file, or invalid parameters.
+  - `404 Not Found`: Replay file does not exist.
+
+---
+
+### 3.13 Discover Saved HMS Replay Files
+- **Method / Endpoint**: `GET /api/v1/system/replay/files`
+- **Description**: Discovers `.txt`, `.log`, and `.jsonl` files under the workspace containing `HMS:` lines.
+- **Success Response (`200 OK`)**:
+  ```json
+  {
+    "files": [
+      {
+        "name": "waveguard_test.txt",
+        "path": "esp-csi/examples/esp-radar/wifi_sensing_demo/waveguard_test.txt",
+        "size_bytes": 1365246
+      }
+    ],
+    "total": 1
+  }
+  ```
+
+---
+
+### 3.14 Discover Host Serial Ports
+- **Method / Endpoint**: `GET /api/v1/device/ports`
+- **Description**: Enumerates available COM/UART ports via `pyserial` without opening them.
+- **Success Response (`200 OK`)**:
+  ```json
+  {
+    "ports": [
+      {
+        "device": "COM9",
+        "description": "USB-Enhanced-SERIAL CH343 (COM9)",
+        "hwid": "USB VID:PID=1A86:55D3...",
+        "manufacturer": "wch.cn",
+        "vid": "0x1A86",
+        "pid": "0x55D3"
+      }
+    ],
+    "total": 1
   }
   ```
 

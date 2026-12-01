@@ -22,6 +22,10 @@ class EventService:
             except Exception:
                 pass
 
+    def reset_transition_tracking(self) -> None:
+        self._prev_occupancy = None
+        self._prev_motion = None
+
     def record_event(
         self,
         event_type: EventType,
@@ -43,28 +47,27 @@ class EventService:
         events_generated: List[EventRecord] = []
         ts = timestamp or datetime.now().isoformat()
 
-        # Motion transition
+        # Motion transition (ignore transitions into UNKNOWN since stale/disconnect records those)
         if self._prev_motion is not None and new_motion != self._prev_motion:
             if new_motion == MotionState.ACTIVE:
                 evt = self.record_event(
                     EventType.MOTION_STARTED,
                     "Motion activity detected in monitored zone.",
                     ts,
-                    {"motion": new_motion.value}
+                    {"motion": new_motion.value, "previous": self._prev_motion.value}
                 )
                 events_generated.append(evt)
-            elif new_motion == MotionState.INACTIVE:
+            elif new_motion == MotionState.INACTIVE and self._prev_motion == MotionState.ACTIVE:
                 evt = self.record_event(
                     EventType.MOTION_STOPPED,
                     "Motion ceased. Monitored zone has returned to quiet state.",
                     ts,
-                    {"motion": new_motion.value}
+                    {"motion": new_motion.value, "previous": self._prev_motion.value}
                 )
                 events_generated.append(evt)
 
         # Occupancy transition
         if self._prev_occupancy is not None and new_occupancy != self._prev_occupancy:
-            # Only trigger occupancy changed if not unknown/uncertain flapping
             if new_occupancy in (OccupancyState.OCCUPIED, OccupancyState.EMPTY):
                 evt = self.record_event(
                     EventType.OCCUPANCY_CHANGED,
@@ -95,13 +98,27 @@ class EventService:
     def record_data_stream_stale(self, seconds_elapsed: float) -> EventRecord:
         return self.record_event(
             EventType.DATA_STREAM_STALE,
-            f"CSI data stream timed out after {seconds_elapsed:.1f}s of silence.",
+            f"Telemetry stream timed out after {seconds_elapsed:.1f}s of silence.",
             metadata={"timeout_seconds": seconds_elapsed}
         )
 
     def record_data_stream_recovered(self) -> EventRecord:
         return self.record_event(
             EventType.DATA_STREAM_RECOVERED,
-            "CSI data stream resumed. New packets arriving.",
+            "Telemetry stream resumed. New packets arriving.",
             metadata={}
+        )
+
+    def record_replay_started(self, replay_file: str, speed: float, total_samples: int) -> EventRecord:
+        return self.record_event(
+            EventType.REPLAY_STARTED,
+            f"HMS replay started from '{replay_file}' ({total_samples} samples @ {speed}x speed).",
+            metadata={"replay_file": replay_file, "speed": speed, "total_samples": total_samples}
+        )
+
+    def record_replay_stopped(self, replay_file: str, reason: str = "Stopped") -> EventRecord:
+        return self.record_event(
+            EventType.REPLAY_STOPPED,
+            f"HMS replay stopped ({reason}): '{replay_file}'.",
+            metadata={"replay_file": replay_file, "reason": reason}
         )

@@ -80,3 +80,9 @@
   background: var(--primary);
   box-shadow: 0 0 6px var(--primary);
 }
+
+.card-live-dot--stale {
+  background: #FF4545 !important;
+  box-shadow: 0 0 6px #FF4545 !important;
+}
+

@@ -146,7 +146,11 @@ The React engineer can integrate immediately without needing access to backend c
 
 1. **Procure ESP32-S3 Hardware**: Acquire ESP32-S3 development boards with external antenna connectors (IPEX) for optimal multi-path sensitivity.
 2. **Capture Real Serial Traces**: Connect via UART (921,600 baud), capture 1,000 raw lines, and verify whether the stream outputs `CSI_DATA` CSV or `HMS:` JSON.
-3. **Hardware Ground-Truth Calibration**:
-   - Record baseline CSI in an empty deployment space.
+4. **Physical ESP32-S3 HMS Integration & Replay Pipeline (Completed 2026-12-01)**:
+   - Added `backend/app/sources/hms_parser.py` for strict validation of `HMS:` JSON lines (handling UTF-16LE/UTF-8 captures and safely discarding corrupted/ESP-LOG lines).
+   - Added `backend/app/sources/hms_serial_source.py` with `WAVEGUARD_SERIAL_PORT`, `WAVEGUARD_SERIAL_BAUDRATE` (default `921600` per firmware `sdkconfig`), and `WAVEGUARD_SERIAL_TIMEOUT` (default `1.0s`), non-blocking reader thread, and safe disconnect/recovery.
+   - Added `backend/app/sources/hms_replay_source.py` preserving sample order and `ts_ms` timing, strictly tagged as `replay` / `is_simulated=true`.
+   - Enforced strict motion vs presence separation: when `train_thresholds_valid=false`, `presence_state="UNKNOWN"` and `confidence=null`, even when `motion_status=true`.
+   - Verified 45/45 automated backend tests and end-to-end replay integration against `waveguard_test.txt` (873 HMS samples). See [`HARDWARE_INTEGRATION.md`](file:///d:/rudra/WAVEGUARD/HARDWARE_INTEGRATION.md).
    - Calibrate motion threshold $\text{variance}$ and occupancy threshold $\text{variance}$ to fit the physical RF environment.
 4. **Offline ML Evaluation**: Train Random Forest / 1D-CNN classifiers on labeled recordings and report genuine accuracy/precision/recall scores in `GET /api/v1/model/metrics`.

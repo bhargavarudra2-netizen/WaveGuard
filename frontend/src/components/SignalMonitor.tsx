@@ -1,11 +1,10 @@
 // ============================================================
-// SignalMonitor.tsx — WiFi CSI Waveform Chart (Recharts)
-// ============================================================
-// All data displayed here is SIMULATED.
-// This component shows how real CSI data might look.
+// SignalMonitor.tsx — Live Signal Metrics Chart (HMS or Simulated CSI)
 // ============================================================
 
 import {
+  LineChart,
+  Line,
   AreaChart,
   Area,
   XAxis,
@@ -13,142 +12,104 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  ReferenceLine,
 } from 'recharts';
-import type { SignalDataPoint } from '../types/dashboard';
+import type { SignalDataPoint, SystemInfo } from '../types/dashboard';
 import './SignalMonitor.css';
 
 interface SignalMonitorProps {
   data: SignalDataPoint[];
+  system: SystemInfo;
   isRunning: boolean;
 }
 
-/** Custom tooltip that appears when hovering over the chart */
-function CustomTooltip({
-  active,
-  payload,
-  label,
-}: {
-  active?: boolean;
-  payload?: Array<{ value: number; name: string; color: string }>;
-  label?: string;
-}) {
-  if (!active || !payload || payload.length === 0) return null;
-
-  return (
-    <div className="chart-tooltip">
-      <p className="tooltip-time">{label}</p>
-      {payload.map((p) => (
-        <p key={p.name} className="tooltip-row" style={{ color: '#E4E7EB' }}>
-          <span>{p.name}:</span>
-          <span>{p.value.toFixed(2)}</span>
-        </p>
-      ))}
-    </div>
-  );
-}
-
-export default function SignalMonitor({ data, isRunning }: SignalMonitorProps) {
-  // Calculate stats from the latest data
+export default function SignalMonitor({ data, system, isRunning }: SignalMonitorProps) {
   const latest = data[data.length - 1];
-  const amplitudes = data.map((d) => d.amplitude);
-  const avgAmplitude =
-    amplitudes.length > 0
-      ? amplitudes.reduce((a, b) => a + b, 0) / amplitudes.length
-      : 0;
-  const variation =
-    amplitudes.length > 1
-      ? Math.max(...amplitudes) - Math.min(...amplitudes)
-      : 0;
+  const hms = system.latestHms;
+  const isHms = system.data_source === 'hardware' || system.data_source === 'replay';
+
+  const sourceTag =
+    system.data_source === 'hardware'
+      ? 'HARDWARE / LIVE'
+      : system.data_source === 'replay'
+      ? 'REPLAY'
+      : 'SIMULATED';
 
   return (
     <div className="wg-card signal-card">
-      {/* Card header */}
       <div className="card-header">
-        <span className="card-label">WIFI CSI SIGNAL MONITOR</span>
+        <span className="card-label">
+          {isHms ? 'ESP32-S3 HMS SIGNAL TELEMETRY' : 'SIMULATED CSI SIGNAL MONITOR'}
+        </span>
         <div className="signal-header-right">
-          <span className="sim-label">⚠ SIMULATED CSI DATA</span>
-          {isRunning && <span className="live-badge">● LIVE</span>}
+          <span className="sim-label">{sourceTag}</span>
+          {isRunning && !system.data_stale && <span className="live-badge">● STREAMING</span>}
         </div>
       </div>
 
-      {/* Stats row */}
-      <div className="signal-stats">
-        <div className="stat-item">
-          <span className="stat-label">Amplitude</span>
-          <span className="stat-value">{latest?.amplitude.toFixed(1) ?? '--'}</span>
+      {isHms && hms ? (
+        <div className="signal-stats">
+          <div className="stat-item">
+            <span className="stat-label">Jitter</span>
+            <span className="stat-value">{hms.jitter_value.toFixed(5)}</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-label">Wander</span>
+            <span className="stat-value">{hms.wander_value.toFixed(5)}</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-label">Smooth Scaled</span>
+            <span className="stat-value">{hms.smooth_scaled.toLocaleString()}</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-label">Packet Rate</span>
+            <span className="stat-value">{latest ? `${latest.packetRate.toFixed(1)} Hz` : '--'}</span>
+          </div>
         </div>
-        <div className="stat-item">
-          <span className="stat-label">Signal Strength</span>
-          <span className="stat-value">{latest?.strength.toFixed(1) ?? '--'} dBm</span>
+      ) : (
+        <div className="signal-stats">
+          <div className="stat-item">
+            <span className="stat-label">Mean Amplitude</span>
+            <span className="stat-value">{latest?.amplitude !== null && latest?.amplitude !== undefined ? latest.amplitude.toFixed(2) : '--'}</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-label">RSSI (dBm)</span>
+            <span className="stat-value">{latest?.strength !== null && latest?.strength !== undefined ? `${latest.strength.toFixed(1)} dBm` : '--'}</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-label">Variance</span>
+            <span className="stat-value">{latest?.variance !== null && latest?.variance !== undefined ? latest.variance.toFixed(3) : '--'}</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-label">Packet Rate</span>
+            <span className="stat-value">{latest ? `${latest.packetRate.toFixed(1)} Hz` : '--'}</span>
+          </div>
         </div>
-        <div className="stat-item">
-          <span className="stat-label">Avg Amplitude</span>
-          <span className="stat-value">{avgAmplitude.toFixed(1)}</span>
-        </div>
-        <div className="stat-item">
-          <span className="stat-label">Variation</span>
-          <span className="stat-value">{variation.toFixed(1)}</span>
-        </div>
-      </div>
+      )}
 
-      {/* Recharts waveform */}
       <div className="chart-container">
         <ResponsiveContainer width="100%" height={200}>
-          <AreaChart data={data} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-            <defs>
-              {/* Gradient fill for the area under the waveform */}
-              <linearGradient id="csiGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#00E5A0" stopOpacity={0.16} />
-                <stop offset="100%" stopColor="#00E5A0" stopOpacity={0.01} />
-              </linearGradient>
-            </defs>
-
-            <CartesianGrid stroke="#131E27" strokeDasharray="3 3" vertical={false} />
-
-            {/* Reference line showing the average */}
-            <ReferenceLine
-              y={avgAmplitude}
-              stroke="#168BFF"
-              strokeDasharray="4 4"
-              label={{ value: 'avg', fill: '#168BFF', fontSize: 10, fontFamily: 'monospace' }}
-            />
-
-            <XAxis
-              dataKey="time"
-              tick={{ fill: '#607282', fontSize: 10, fontFamily: 'monospace' }}
-              tickLine={false}
-              axisLine={{ stroke: '#131E27' }}
-              interval="preserveStartEnd"
-            />
-            <YAxis
-              tick={{ fill: '#607282', fontSize: 10, fontFamily: 'monospace' }}
-              tickLine={false}
-              axisLine={false}
-              domain={[0, 100]}
-            />
-            <Tooltip content={<CustomTooltip />} />
-
-            {/* The main CSI amplitude waveform */}
-            <Area
-              type="monotone"
-              dataKey="amplitude"
-              name="CSI Amplitude"
-              stroke="#00E5A0"
-              strokeWidth={1.8}
-              fill="url(#csiGradient)"
-              dot={false}
-              isAnimationActive={false} // disabled for smooth live updates
-            />
-          </AreaChart>
+          {isHms ? (
+            <LineChart data={data.filter((d) => d.jitterValue !== null)} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
+              <CartesianGrid stroke="#131E27" strokeDasharray="3 3" vertical={false} />
+              <XAxis dataKey="time" tick={{ fill: '#607282', fontSize: 10, fontFamily: 'monospace' }} tickLine={false} />
+              <YAxis yAxisId="left" tick={{ fill: '#00E5A0', fontSize: 10, fontFamily: 'monospace' }} tickLine={false} axisLine={false} />
+              <YAxis yAxisId="right" orientation="right" tick={{ fill: '#168BFF', fontSize: 10, fontFamily: 'monospace' }} tickLine={false} axisLine={false} />
+              <Tooltip contentStyle={{ background: '#0B1014', border: '1px solid #162430', borderRadius: '2px', color: '#E1E7EC', fontSize: '11px' }} />
+              <Line yAxisId="left" type="monotone" dataKey="jitterValue" name="Jitter" stroke="#00E5A0" strokeWidth={1.8} dot={false} isAnimationActive={false} />
+              <Line yAxisId="left" type="monotone" dataKey="wanderValue" name="Wander" stroke="#FFB74D" strokeWidth={1.5} dot={false} isAnimationActive={false} />
+              <Line yAxisId="right" type="monotone" dataKey="smoothScaled" name="Smooth Scaled" stroke="#168BFF" strokeWidth={1.4} dot={false} isAnimationActive={false} />
+            </LineChart>
+          ) : (
+            <AreaChart data={data.filter((d) => d.amplitude !== null)} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
+              <CartesianGrid stroke="#131E27" strokeDasharray="3 3" vertical={false} />
+              <XAxis dataKey="time" tick={{ fill: '#607282', fontSize: 10, fontFamily: 'monospace' }} tickLine={false} />
+              <YAxis tick={{ fill: '#607282', fontSize: 10, fontFamily: 'monospace' }} tickLine={false} axisLine={false} />
+              <Tooltip contentStyle={{ background: '#0B1014', border: '1px solid #162430', borderRadius: '2px', color: '#E1E7EC', fontSize: '11px' }} />
+              <Area type="monotone" dataKey="amplitude" name="Mean CSI Amplitude" stroke="#00E5A0" strokeWidth={1.8} fillOpacity={0.12} fill="#00E5A0" dot={false} isAnimationActive={false} />
+            </AreaChart>
+          )}
         </ResponsiveContainer>
       </div>
-
-      {/* Footer note */}
-      <p className="signal-disclaimer">
-        This waveform displays simulated CSI amplitude data. In a live deployment, real ESP32
-        measurements would appear here via WebSocket.
-      </p>
     </div>
   );
 }
